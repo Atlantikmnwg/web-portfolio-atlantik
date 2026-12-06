@@ -1,0 +1,130 @@
+---
+import { SECTIONS } from '../data/portfolio';
+
+const ticks = Array.from({ length: 51 }, (_, i) => ({
+  pct: i * 2,
+  major: i % 5 === 0
+}));
+---
+
+<!-- Mobile (< 768px) Interactive 6-Section Vernier Index Strip -->
+<div
+  class="vernier-mobile-strip"
+  aria-hidden="false"
+  role="region"
+  aria-label="Indeks bagian dan posisi gulir Vernier seluler"
+  data-aria-id="Indeks bagian dan posisi gulir Vernier seluler"
+  data-aria-en="Mobile Vernier section index and scroll progress"
+>
+  <div class="vernier-mobile-sections" role="navigation" aria-label="Lompat bagian seluler">
+    {SECTIONS.map((sec, idx) => (
+      <button
+        type="button"
+        class="vernier-mobile-sec"
+        data-vernier-mobile-sec={sec.id}
+        data-state={idx === 0 ? 'active' : 'idle'}
+        aria-label={`Lompat ke bagian ${sec.num} ${sec.label.id}`}
+        data-aria-id={`Lompat ke bagian ${sec.num} ${sec.label.id}`}
+        data-aria-en={`Jump to section ${sec.num} ${sec.label.en}`}
+      >
+        <span class="vernier-mobile-sec-num">{sec.num}</span>
+        <span
+          class="vernier-mobile-sec-name hidden min-[480px]:inline"
+          data-i18n-id={sec.label.id}
+          data-i18n-en={sec.label.en}
+        >
+          {sec.label.id}
+        </span>
+        <span class="vernier-mobile-sec-line" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vernier-mobile-meter">
+    <span class="font-mono-tech text-[10px] font-semibold text-[var(--accent)] whitespace-nowrap" data-vernier-mobile-label>
+      01 / BERANDA
+    </span>
+    <div class="vernier-mobile-bar" aria-hidden="true">
+      <div class="vernier-mobile-fill" data-vernier-mobile-fill></div>
+    </div>
+    <span class="font-mono-tech text-[10px] tabular-nums text-[var(--text-secondary)] whitespace-nowrap" data-vernier-mobile-pct>
+      00%
+    </span>
+  </div>
+</div>
+
+<!-- Desktop & Tablet (>= 768px) Vertical Vernier Coordinate Rail -->
+<aside
+  id="vernier-rail"
+  class="vernier-rail"
+  aria-label="Penggaris gulir Vernier dan indeks bagian"
+  data-aria-id="Penggaris gulir Vernier dan indeks bagian"
+  data-aria-en="Vernier scroll ruler and section index"
+>
+  <div class="flex h-16 flex-col items-center justify-center border-b border-[var(--border-hairline)] px-1 text-center">
+    <span class="font-mono-tech text-[10px] uppercase text-[var(--text-muted)]">SEC</span>
+    <span class="font-mono-tech text-xs font-bold text-[var(--accent)] tabular-nums" data-vernier-sec-num>01</span>
+  </div>
+
+  <div class="vernier-track" id="vernier-track">
+    <div class="vernier-ticks" aria-hidden="true">
+      {ticks.map((tick) => (
+        <span
+          class="vernier-tick"
+          data-major={String(tick.major)}
+          style={`top: ${tick.pct}%`}
+        />
+      ))}
+    </div>
+
+    <div class="vernier-detents" id="vernier-detents">
+      {SECTIONS.map((sec, idx) => (
+        <button
+          type="button"
+          class="vernier-detent"
+          data-vernier-detent={sec.id}
+          data-section-num={sec.num}
+          data-label-id={sec.label.id}
+          data-label-en={sec.label.en}
+          data-active={idx === 0 ? 'true' : 'false'}
+          data-state={idx === 0 ? 'active' : 'idle'}
+          style={`top: ${(idx / (SECTIONS.length - 1)) * 100}%`}
+          aria-label={`Lompat ke bagian ${sec.num} ${sec.label.id}`}
+          data-aria-id={`Lompat ke bagian ${sec.num} ${sec.label.id}`}
+          data-aria-en={`Jump to section ${sec.num} ${sec.label.en}`}
+        >
+          <span class="vernier-detent-num">{sec.num}</span>
+          <span class="vernier-detent-line" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+
+    <div
+      id="vernier-caliper"
+      class="vernier-caliper"
+      role="slider"
+      tabindex="0"
+      aria-orientation="vertical"
+      aria-label="Penggeser posisi gulir halaman"
+      data-aria-id="Penggeser posisi gulir halaman"
+      data-aria-en="Page scroll position slider"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      aria-valuetext="01 / BERANDA, 0%"
+    >
+      <span class="vernier-needle" id="vernier-needle" aria-hidden="true"></span>
+      <span class="vernier-capsule" id="vernier-capsule" aria-hidden="true">
+        <span class="text-[var(--accent)]" data-vernier-capsule-sec>01 / BERANDA</span>
+        <span class="text-[var(--text-muted)]">·</span>
+        <span class="tabular-nums" data-vernier-capsule-pct>00%</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="flex h-14 flex-col items-center justify-center border-t border-[var(--border-hairline)] px-1 text-center">
+    <span class="font-mono-tech text-[11px] font-semibold tabular-nums text-[var(--text-primary)]" data-vernier-pct>
+      00%
+    </span>
+  </div>
+</aside>

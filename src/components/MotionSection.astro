@@ -1,0 +1,568 @@
+---
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Film,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX
+} from '@lucide/astro';
+import {
+  CAR_VIDEO_REELS,
+  FEATURED_VIDEOS,
+  FILMSTRIP_ITEMS,
+  KKN_PDD_SHOWCASE,
+  LIVE_LOOP_STAGE_IDS,
+  MOTION_CHANNELS
+} from '../data/portfolio';
+
+const mainVideo = CAR_VIDEO_REELS[0];
+const videoById = new Map(CAR_VIDEO_REELS.map((v) => [v.id, v]));
+const secondaryStageVideos = LIVE_LOOP_STAGE_IDS.map((id) => videoById.get(id)).filter(
+  (v): v is (typeof CAR_VIDEO_REELS)[number] => Boolean(v)
+);
+
+const catCounts = {
+  all: CAR_VIDEO_REELS.length,
+  fivem: CAR_VIDEO_REELS.filter((v) => v.category === 'fivem').length,
+  assettocorsa: CAR_VIDEO_REELS.filter((v) => v.category === 'assettocorsa').length
+};
+---
+
+<section id="motion" class="section-rule section-pad">
+  <div class="container-editorial">
+    <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8">
+      <div class="lg:col-span-7">
+        <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
+          [04] <span data-i18n-id="PENYUNTINGAN VIDEO, REEL OTOMOTIF & KOOR PDD KKN" data-i18n-en="VIDEO EDITING, AUTOMOTIVE REELS & KKN PDD FILMS">PENYUNTINGAN VIDEO, REEL OTOMOTIF &amp; KOOR PDD KKN</span>
+        </p>
+        <h2 data-split-heading class="m-0 font-display text-5xl sm:text-6xl md:text-7xl font-black leading-[0.98] sm:leading-[0.94] tracking-tight text-[var(--text-primary)]">
+          <span data-i18n-id="REEL" data-i18n-en="MOTION">REEL</span>{' '}
+          <span class="font-serif-accent font-normal" data-i18n-id="Editan Video" data-i18n-en="Archive">Editan Video</span>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-start lg:items-end gap-3">
+        <p
+          class="m-0 text-sm sm:text-base text-[var(--text-secondary)] lg:text-right"
+          data-i18n-id="Pilihan terbaik dari 21+ editan video otomotif yang dikurasi dari puluhan proyek video saya. Hanya potongan favorit yang ditampilkan di halaman ini, sementara karya lainnya dapat ditonton di YouTube, TikTok, dan Instagram saya."
+          data-i18n-en="Selected highlights from 21+ automotive video edits curated across dozens of cuts I have produced. Only my personal favorites are featured on this page, while more edits are available on my YouTube, TikTok, and Instagram."
+        >
+          Pilihan terbaik dari 21+ editan video otomotif yang dikurasi dari puluhan proyek video saya. Hanya potongan favorit yang ditampilkan di halaman ini, sementara karya lainnya dapat ditonton di YouTube, TikTok, dan Instagram saya.
+        </p>
+        <button
+          type="button"
+          id="filmstrip-pause-btn"
+          aria-pressed="false"
+          class="btn-outline text-xs"
+        >
+          <Pause size={14} stroke-width={1.75} aria-hidden="true" />
+          <span data-filmstrip-btn-label data-i18n-id="JEDA REEL" data-i18n-en="PAUSE REEL">JEDA REEL</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-bleed right-to-left sliding kinetic filmstrip -->
+  <div
+    id="filmstrip-viewport"
+    class="filmstrip-viewport"
+    data-paused="false"
+    role="region"
+    aria-label="Pita film kinetik disiplin penyuntingan video"
+    data-aria-id="Pita film kinetik disiplin penyuntingan video"
+    data-aria-en="Kinetic filmstrip of video editing disciplines"
+  >
+    <div class="filmstrip-sprockets" aria-hidden="true"></div>
+    <div class="filmstrip-track">
+      {[0, 1].map((dup) => (
+        <div class="flex items-stretch" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {FILMSTRIP_ITEMS.map((item, idx) => (
+            <div class="flex items-center gap-4 sm:gap-5 border-r border-[var(--border-hairline)] px-5 sm:px-7 py-3.5 sm:py-5 whitespace-nowrap">
+              <span class="font-mono-tech text-xs text-[var(--accent)] font-bold">0{idx + 1}</span>
+              <span
+                class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]"
+                data-i18n-id={item.id}
+                data-i18n-en={item.en}
+              >
+                {item.id}
+              </span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="filmstrip-sprockets" aria-hidden="true"></div>
+  </div>
+
+  <div class="container-editorial mt-7 sm:mt-10 space-y-7 sm:space-y-10">
+    <!-- PART A: Local Automotive Video Cinema Stage (Main Monitor + 4 Larger Height-Matched Live Loops + 2-Category Filter) -->
+    <div id="car-reel-stage" data-gsap-reveal class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-hairline)] pb-3.5">
+        <div>
+          <p class="m-0 font-mono-tech text-[11px] sm:text-xs font-bold text-[var(--accent)] flex items-center gap-2">
+            <Film size={14} stroke-width={1.75} aria-hidden="true" />
+            <span data-i18n-id="RUANG PUTAR PILIHAN · 21+ EDITAN VIDEO OTOMOTIF (AUTOPLAY MUTED)" data-i18n-en="CURATED SCREENING DECK · 21+ AUTOMOTIVE VIDEO EDITS (AUTOPLAY MUTED)">
+              RUANG PUTAR PILIHAN · 21+ EDITAN VIDEO OTOMOTIF (AUTOPLAY MUTED)
+            </span>
+          </p>
+          <h3 class="m-0 mt-1 font-display text-2xl sm:text-4xl font-black text-[var(--text-primary)]">
+            <span data-i18n-id="Sinematik Otomotif & Editan Pilihan" data-i18n-en="Automotive Cinema & Selected Cuts">
+              Sinematik Otomotif &amp; Editan Pilihan
+            </span>
+          </h3>
+        </div>
+        <p class="m-0 font-mono-tech text-xs text-[var(--text-muted)]" id="car-reel-counter">
+          01 / {String(CAR_VIDEO_REELS.length).padStart(2, '0')}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+        <!-- Main Screening Monitor (7 cols on desktop) -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="crop-frame flex-1 bg-[#080807] overflow-hidden flex items-center justify-center">
+            <div class="relative aspect-video w-full h-full flex items-center justify-center bg-[#080807]">
+              <video
+                id="car-reel-main-video"
+                src={mainVideo.src}
+                poster={mainVideo.poster}
+                width={mainVideo.width}
+                height={mainVideo.height}
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                class="h-full w-full object-contain"
+              ></video>
+            </div>
+          </div>
+
+          <div class="flex flex-col min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 sm:p-4 overflow-hidden">
+            <div class="w-full min-[480px]:w-auto min-[480px]:flex-1 min-w-0 max-w-full overflow-hidden">
+              <p class="m-0 font-mono-tech text-[10px] sm:text-[11px] text-[var(--accent)] font-semibold break-words" id="car-reel-meta">
+                {mainVideo.code} · {mainVideo.categoryLabel.id} · {mainVideo.durationLabel}
+              </p>
+              <p class="m-0 block w-full max-w-full font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] truncate" id="car-reel-title">
+                {mainVideo.title}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                id="car-reel-play-btn"
+                aria-pressed="false"
+                class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              >
+                <Pause size={14} stroke-width={1.75} data-icon-pause aria-hidden="true" />
+                <Play size={14} stroke-width={1.75} data-icon-play class="hidden" aria-hidden="true" />
+                <span data-car-play-label data-i18n-id="Jeda" data-i18n-en="Pause">Jeda</span>
+              </button>
+
+              <button
+                type="button"
+                id="car-reel-mute-btn"
+                aria-pressed="true"
+                class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              >
+                <VolumeX size={14} stroke-width={1.75} data-icon-muted aria-hidden="true" />
+                <Volume2 size={14} stroke-width={1.75} data-icon-unmuted class="hidden" aria-hidden="true" />
+                <span data-car-mute-label data-i18n-id="Suara" data-i18n-en="Unmute">Suara</span>
+              </button>
+
+              <button
+                type="button"
+                id="car-reel-prev-btn"
+                aria-label="Klip otomotif sebelumnya"
+                data-aria-id="Klip otomotif sebelumnya"
+                data-aria-en="Previous automotive clip"
+                class="btn-outline px-2.5 py-1.5 text-xs"
+              >
+                <ChevronLeft size={15} stroke-width={1.75} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                id="car-reel-next-btn"
+                aria-label="Klip otomotif berikutnya"
+                data-aria-id="Klip otomotif berikutnya"
+                data-aria-en="Next automotive clip"
+                class="btn-outline px-2.5 py-1.5 text-xs"
+              >
+                <ChevronRight size={15} stroke-width={1.75} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Larger Live Auto-Playing Muted Monitors (2x2 wall height-matched to Main Monitor on desktop, 2x2 on mobile) -->
+        <div class="lg:col-span-5 grid grid-cols-2 grid-rows-2 gap-2.5 sm:gap-3">
+          {secondaryStageVideos.map((vid, idx) => (
+            <button
+              type="button"
+              data-select-car-video-stage={vid.id}
+              data-hover-card
+              class="car-thumb-card group block w-full min-w-0 max-w-full h-full p-1.5 text-left overflow-hidden"
+              aria-label={`Putar ${vid.title} di monitor utama`}
+              data-aria-id={`Putar ${vid.title} di monitor utama`}
+              data-aria-en={`Load ${vid.title} onto main monitor`}
+            >
+              <span class="flex flex-col h-full w-full min-w-0 max-w-full overflow-hidden">
+                <span class="relative block w-full flex-1 aspect-video lg:aspect-auto min-h-[104px] sm:min-h-[140px] overflow-hidden border border-[var(--border-hairline)] bg-[#080807]">
+                  <video
+                    src={vid.src}
+                    poster={vid.poster}
+                    width={vid.width}
+                    height={vid.height}
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    class="car-reel-mini-video h-full w-full object-cover"
+                  ></video>
+                  <span class="absolute top-1.5 left-1.5 bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] font-bold text-[var(--accent)]">
+                    LIVE 0{idx + 1}
+                  </span>
+                  <span class="absolute bottom-1.5 right-1.5 bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 font-mono-tech text-[9px] text-[var(--text-primary)] tabular-nums">
+                    {vid.durationLabel}
+                  </span>
+                </span>
+                <span class="block pt-1.5 px-1 w-full min-w-0 max-w-full overflow-hidden">
+                  <span class="m-0 block w-full max-w-full font-display text-lg sm:text-xl font-extrabold leading-tight text-[var(--text-primary)] truncate">
+                    {vid.title}
+                  </span>
+                  <span class="m-0 block w-full max-w-full font-mono-tech text-[10px] text-[var(--text-muted)] truncate">
+                    {vid.categoryLabel.id}
+                  </span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Filterable 21-Clip Selector Wall (2 Game Filters: GTA 5 (FiveM) & Assetto Corsa + All) -->
+      <div class="space-y-3.5 pt-4 border-t border-[var(--border-hairline)]">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div
+            class="flex flex-wrap items-center gap-1.5 sm:gap-2"
+            role="group"
+            aria-label="Filter kategori editan video otomotif"
+            data-aria-id="Filter kategori editan video otomotif"
+            data-aria-en="Filter automotive video edits by game"
+          >
+            <button type="button" class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs" data-car-cat="all" aria-pressed="true">
+              <span data-i18n-id={`Semua (${catCounts.all})`} data-i18n-en={`All (${catCounts.all})`}>
+                Semua ({catCounts.all})
+              </span>
+            </button>
+            <button type="button" class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs" data-car-cat="fivem" aria-pressed="false">
+              <span>GTA 5 (FiveM) ({catCounts.fivem})</span>
+            </button>
+            <button type="button" class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs" data-car-cat="assettocorsa" aria-pressed="false">
+              <span>Assetto Corsa ({catCounts.assettocorsa})</span>
+            </button>
+          </div>
+          <span class="font-mono-tech text-xs text-[var(--text-muted)]" id="car-reel-filter-count">
+            {catCounts.all} / {catCounts.all}
+          </span>
+        </div>
+
+        <div
+          id="car-reel-grid"
+          data-mobile-expanded="false"
+          data-motion-group
+          class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2"
+        >
+          {CAR_VIDEO_REELS.map((vid, idx) => (
+            <button
+              type="button"
+              data-motion-item
+              data-select-car-video={vid.id}
+              data-car-category={vid.category}
+              data-mobile-extra={idx >= 6 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`car-thumb-card block w-full min-w-0 max-w-full overflow-hidden text-left p-1.5 sm:p-2 min-h-[44px] ${idx >= 6 ? 'car-mobile-collapsible' : ''}`}
+            >
+              <span class="flex flex-col gap-1.5 w-full min-w-0 max-w-full overflow-hidden">
+                <span class="relative block aspect-video w-full overflow-hidden border border-[var(--border-hairline)] bg-[#080807]">
+                  <img
+                    src={vid.poster}
+                    width={vid.width}
+                    height={vid.height}
+                    alt={`Thumbnail video editan ${vid.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-full w-full object-cover"
+                  />
+                  <span class="absolute bottom-1 right-1 bg-[var(--bg-canvas)]/90 px-1 py-0.5 font-mono-tech text-[9px] text-[var(--text-primary)] tabular-nums">
+                    {vid.durationLabel}
+                  </span>
+                </span>
+                <span class="block w-full min-w-0 max-w-full overflow-hidden">
+                  <span class="m-0 block font-mono-tech text-[9px] sm:text-[10px] text-[var(--accent)] font-semibold">{vid.code}</span>
+                  <span class="m-0 block w-full max-w-full font-display text-base sm:text-lg font-extrabold leading-tight text-[var(--text-primary)] truncate">
+                    {vid.title}
+                  </span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          id="car-reel-expand-btn"
+          aria-expanded="false"
+          class="btn-outline w-full text-xs md:hidden"
+        >
+          <span data-car-expand-label data-i18n-id="Tampilkan Semua Klip Pilihan (21)" data-i18n-en="Show All Selected Clips (21)">
+            Tampilkan Semua Klip Pilihan (21)
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PART B: Personal YouTube & TikTok Channels + Featured Walkthroughs -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6" data-motion-group>
+      <div class="lg:col-span-5 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+        {MOTION_CHANNELS.map((ch, idx) => (
+          <article data-motion-item data-hover-card class="min-w-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="w-full min-w-0 max-w-full overflow-hidden space-y-1.5 sm:space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1 font-mono-tech text-[10px] sm:text-xs">
+                <span class="text-[var(--accent)] font-bold">CH 0{idx + 1}</span>
+                <span class="min-w-0 max-w-full text-[var(--text-muted)] truncate">{ch.handle}</span>
+              </div>
+              <h3 class="m-0 font-display text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+                {ch.platform}
+              </h3>
+              <p
+                class="m-0 text-xs sm:text-sm text-[var(--text-secondary)]"
+                data-i18n-id={ch.description.id}
+                data-i18n-en={ch.description.en}
+              >
+                {ch.description.id}
+              </p>
+            </div>
+
+            <div>
+              <a
+                href={ch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={idx === 0 ? 'btn-primary text-xs w-full sm:w-auto' : 'btn-outline text-xs w-full sm:w-auto'}
+              >
+                <ExternalLink size={14} stroke-width={1.75} class="shrink-0" aria-hidden="true" />
+                <span data-i18n-id={ch.cta.id} data-i18n-en={ch.cta.en}>
+                  {ch.cta.id}
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 min-[520px]:grid-cols-2 gap-3 sm:gap-4">
+        {FEATURED_VIDEOS.map((vid) => (
+          <article data-motion-item data-hover-card class="crop-frame p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-6 min-w-0">
+            <div class="space-y-2 sm:space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1 border-b border-[var(--border-hairline)] pb-2 font-mono-tech text-[10px] sm:text-xs">
+                <span class="text-[var(--accent)] font-bold">{vid.code}</span>
+                <span class="text-[var(--text-muted)] hidden sm:inline" data-i18n-id={vid.meta.id} data-i18n-en={vid.meta.en}>
+                  {vid.meta.id}
+                </span>
+              </div>
+              <h3
+                class="m-0 font-display text-xl sm:text-3xl font-extrabold leading-[0.98] text-[var(--text-primary)]"
+                data-i18n-id={vid.title.id}
+                data-i18n-en={vid.title.en}
+              >
+                {vid.title.id}
+              </h3>
+              <p
+                class="m-0 text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-3 sm:line-clamp-none"
+                data-i18n-id={vid.description.id}
+                data-i18n-en={vid.description.en}
+              >
+                {vid.description.id}
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-[var(--border-hairline)]">
+              <a
+                href={vid.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline px-2.5 sm:px-3 text-[11px] sm:text-xs w-full sm:w-auto"
+              >
+                <Play size={13} stroke-width={1.75} aria-hidden="true" />
+                <span data-i18n-id={vid.cta.id} data-i18n-en={vid.cta.en}>
+                  {vid.cta.id}
+                </span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- PART C: KKN Arkanawasena 275 · KOOR PDD Production Showcase (YouTube Muted Autoplay + Full Watch Links) -->
+    <div id="kkn-pdd-showcase" data-gsap-reveal class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 space-y-6 sm:space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end border-b border-[var(--border-hairline)] pb-5 sm:pb-6">
+        <div class="lg:col-span-7 space-y-2">
+          <p
+            class="m-0 font-mono-tech text-[11px] sm:text-xs font-bold text-[var(--accent)]"
+            data-i18n-id={KKN_PDD_SHOWCASE.badge.id}
+            data-i18n-en={KKN_PDD_SHOWCASE.badge.en}
+          >
+            {KKN_PDD_SHOWCASE.badge.id}
+          </p>
+          <h3 data-split-heading class="m-0 font-display text-4xl sm:text-5xl md:text-6xl font-black leading-[0.98] sm:leading-[0.94] text-[var(--text-primary)]">
+            {KKN_PDD_SHOWCASE.title}
+          </h3>
+          <p
+            class="m-0 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]"
+            data-i18n-id={KKN_PDD_SHOWCASE.description.id}
+            data-i18n-en={KKN_PDD_SHOWCASE.description.en}
+          >
+            {KKN_PDD_SHOWCASE.description.id}
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2">
+          <a href="#kkn-ebook-series" class="btn-outline text-xs">
+            <span data-i18n-id="Lihat Sampul E-Book KKN" data-i18n-en="View KKN E-Book Cover">
+              Lihat Sampul E-Book KKN
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2 Embedded YouTube Films (Swipeable 2-card deck on <768px, side-by-side 2-col on md+) -->
+      <p class="m-0 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING: FILM DOKUMENTER & AFTER MOVIE (2)" data-i18n-en="SWIPE SIDEWAYS: DOCUMENTARY & AFTER MOVIE (2)">
+        GESER KE SAMPING: FILM DOKUMENTER &amp; AFTER MOVIE (2)
+      </p>
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pt-1.5 pb-2 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pt-0 md:pb-0" data-motion-group>
+        {KKN_PDD_SHOWCASE.productions.map((prod) => (
+          <article data-motion-item data-hover-card class="w-[84vw] sm:w-[78vw] md:w-auto shrink-0 snap-start border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] sm:text-xs">
+                <span class="text-[var(--accent)] font-bold">{prod.code}</span>
+                <span class="text-[var(--text-muted)]" data-i18n-id={prod.meta.id} data-i18n-en={prod.meta.en}>
+                  {prod.meta.id}
+                </span>
+              </div>
+
+              <div class="crop-frame bg-[#080807] overflow-hidden">
+                <div class="relative aspect-video w-full bg-[#080807]" data-yt-card={prod.id}>
+                  <p
+                    data-yt-loading
+                    role="status"
+                    class="m-0 absolute inset-0 flex items-center justify-center px-4 text-center font-mono-tech text-xs text-[var(--text-secondary)]"
+                    data-i18n-id="Menyiapkan pratinjau YouTube (autoplay muted)..."
+                    data-i18n-en="Loading YouTube preview (autoplay muted)..."
+                  >
+                    Menyiapkan pratinjau YouTube (autoplay muted)...
+                  </p>
+                  <iframe
+                    data-yt-embed-id={prod.youtubeId}
+                    title={prod.title.id}
+                    width="1280"
+                    height="720"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    class="relative z-[1] block h-full w-full border-0"
+                  ></iframe>
+                </div>
+              </div>
+
+              <div>
+                <h4
+                  class="m-0 font-display text-2xl sm:text-3xl font-extrabold leading-[0.96] text-[var(--text-primary)]"
+                  data-i18n-id={prod.title.id}
+                  data-i18n-en={prod.title.en}
+                >
+                  {prod.title.id}
+                </h4>
+                <p
+                  class="m-0 mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]"
+                  data-i18n-id={prod.description.id}
+                  data-i18n-en={prod.description.en}
+                >
+                  {prod.description.id}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <a
+                  href={prod.watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary text-xs"
+                >
+                  <ExternalLink size={14} stroke-width={1.75} aria-hidden="true" />
+                  <span data-i18n-id="Tonton Penuh di YouTube" data-i18n-en="Watch Full on YouTube">
+                    Tonton Penuh di YouTube
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  data-yt-toggle={prod.youtubeId}
+                  aria-pressed="false"
+                  class="btn-outline px-3 py-1.5 text-xs"
+                >
+                  <Pause size={14} stroke-width={1.75} aria-hidden="true" />
+                  <span data-yt-toggle-label data-i18n-id="Hentikan Pratinjau" data-i18n-en="Stop Preview">
+                    Hentikan Pratinjau
+                  </span>
+                </button>
+              </div>
+              <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">AUTOPLAY · MUTED</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- 3 Official KKN Arkanawasena 275 Social Channels (Stacked < 400px, horizontal 400-539px, 3-up cards >= 540px) -->
+      <div class="grid grid-cols-1 min-[540px]:grid-cols-3 gap-2.5 sm:gap-3" data-motion-group>
+        {KKN_PDD_SHOWCASE.channels.map((ch, idx) => (
+          <div data-motion-item data-hover-card class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 sm:p-4 flex flex-col min-[400px]:flex-row min-[540px]:flex-col items-stretch min-[400px]:items-center min-[540px]:items-stretch justify-between gap-2.5 sm:gap-4 min-w-0 overflow-hidden">
+            <div class="w-full min-w-0 max-w-full overflow-hidden space-y-0.5 sm:space-y-1">
+              <p class="m-0 font-mono-tech text-[10px] sm:text-[11px] font-semibold text-[var(--accent)]">
+                KOOR PDD · 0{idx + 1}
+              </p>
+              <p class="m-0 font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] leading-tight">
+                {ch.platform}
+              </p>
+              <p class="m-0 block w-full max-w-full font-mono-tech text-[10px] sm:text-xs text-[var(--text-muted)] truncate">
+                {ch.handle}
+              </p>
+            </div>
+            <a
+              href={ch.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={idx === 0 ? 'btn-primary shrink-0 px-3 text-xs w-full min-[400px]:w-auto min-[540px]:w-full' : 'btn-outline shrink-0 px-3 text-xs w-full min-[400px]:w-auto min-[540px]:w-full'}
+            >
+              <ExternalLink size={13} stroke-width={1.75} class="hidden sm:inline shrink-0" aria-hidden="true" />
+              <span class="truncate" data-i18n-id={ch.cta.id} data-i18n-en={ch.cta.en}>
+                {ch.cta.id}
+              </span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="car-videos-data"
+    set:html={JSON.stringify(CAR_VIDEO_REELS)}
+  />
+</section>

@@ -1,0 +1,72 @@
+---
+import { IDENTITY } from '../data/portfolio';
+import BrandLogo from './BrandLogo.astro';
+
+const calTicks = Array.from({ length: 21 }, (_, i) => ({
+  pct: i * 5,
+  major: i % 5 === 0
+}));
+---
+
+<div
+  id="site-preloader"
+  class="site-preloader"
+  role="status"
+  aria-live="polite"
+  aria-label="Memuat portofolio Lintas Atlantik Mannawang"
+  data-aria-id="Memuat portofolio Lintas Atlantik Mannawang"
+  data-aria-en="Loading Lintas Atlantik Mannawang portfolio"
+>
+  <button
+    type="button"
+    id="preloader-skip"
+    class="btn-outline fixed top-4 right-4 sm:top-6 sm:right-6 z-10 px-3 py-1.5 text-xs"
+  >
+    <span data-i18n-id="LEWATI" data-i18n-en="SKIP">LEWATI</span>
+  </button>
+
+  <div class="preloader-card crop-frame w-[min(90vw,460px)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-6">
+    <div class="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3 font-mono-tech text-[11px]">
+      <span class="text-[var(--accent)] font-bold" data-i18n-id="KALIBRASI ARSIP" data-i18n-en="ARCHIVE CALIBRATION">
+        KALIBRASI ARSIP
+      </span>
+      <span class="text-[var(--text-muted)]">JKT · UTC+7</span>
+    </div>
+
+    <div class="flex flex-col items-center text-center gap-3 py-2">
+      <BrandLogo size="lg" />
+      <div class="space-y-1">
+        <p class="m-0 font-display text-3xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)]">
+          {IDENTITY.displayName}
+        </p>
+        <p class="m-0 font-mono-tech text-[11px] text-[var(--text-muted)]">
+          {IDENTITY.fullName} · 2026
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      <div class="relative h-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" id="preloader-bar" aria-hidden="true">
+        <div
+          id="preloader-fill"
+          class="absolute inset-y-0 left-0 w-0 bg-[var(--accent)]"
+        ></div>
+        <div class="absolute inset-0 pointer-events-none">
+          {calTicks.map((t) => (
+            <span
+              class="absolute top-0 w-[1px] bg-[var(--border-interactive)]"
+              style={`left: ${t.pct}%; height: ${t.major ? '100%' : '45%'}; opacity: ${t.major ? '0.65' : '0.35'}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 font-mono-tech text-xs">
+        <span class="text-[var(--text-secondary)]" data-i18n-id="MEMUAT KARYA & MEDIA" data-i18n-en="LOADING ARCHIVE & MEDIA">
+          MEMUAT KARYA &amp; MEDIA
+        </span>
+        <span id="preloader-pct" class="font-bold text-[var(--accent)] tabular-nums">000%</span>
+      </div>
+    </div>
+  </div>
+</div>

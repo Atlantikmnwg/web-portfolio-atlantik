@@ -1,0 +1,172 @@
+---
+import { FileText, Moon, Sun, X } from '@lucide/astro';
+import { IDENTITY, SECTIONS } from '../data/portfolio';
+import BrandLogo from './BrandLogo.astro';
+---
+
+<a
+  href="#main-content"
+  class="skip-link"
+  data-i18n-id="Langsung ke konten utama"
+  data-i18n-en="Skip to main content"
+>
+  Langsung ke konten utama
+</a>
+
+<header class="site-header sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+  <div class="page-shell">
+    <div class="container-editorial flex h-16 items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a
+          href="#top"
+          class="inline-flex min-h-[44px] items-center gap-2 border border-[var(--border-interactive)] px-2.5 py-1 rounded-[2px] text-[var(--text-primary)] no-underline hover:border-[var(--accent)] transition-colors"
+          aria-label="Atlantik - Kembali ke atas"
+          data-aria-id="Atlantik - Kembali ke atas"
+          data-aria-en="Atlantik - Back to top"
+        >
+          <BrandLogo size="sm" />
+          <span class="font-mono-tech text-[11px] font-medium text-[var(--text-secondary)] hidden xl:inline">
+            / 2026
+          </span>
+        </a>
+
+        <div class="hidden md:flex lg:hidden xl:flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
+          <span class="text-[var(--text-primary)] font-medium">JKT</span>
+          <span aria-hidden="true">·</span>
+          <time data-jkt-clock class="tabular-nums">00:00:00 WIB</time>
+        </div>
+      </div>
+
+      <nav
+        aria-label="Navigasi utama"
+        data-aria-id="Navigasi utama"
+        data-aria-en="Primary navigation"
+        class="hidden lg:flex items-center gap-0.5 xl:gap-1"
+      >
+        {SECTIONS.map((sec, idx) => (
+          <a
+            href={`#${sec.id}`}
+            data-header-nav={sec.id}
+            data-active={idx === 0 ? 'true' : 'false'}
+            class="header-nav-link inline-flex min-h-[44px] items-center gap-1 px-1.5 xl:px-2.5 font-mono-tech text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] no-underline transition-colors whitespace-nowrap"
+          >
+            <span class="text-[var(--accent)] font-semibold">{sec.num}</span>
+            <span data-i18n-id={sec.label.id} data-i18n-en={sec.label.en}>
+              {sec.label.id}
+            </span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          data-lang-toggle
+          aria-pressed="false"
+          aria-label="Ganti bahasa antara Indonesia dan Inggris"
+          data-aria-id="Ganti bahasa antara Indonesia dan Inggris"
+          data-aria-en="Switch language between Indonesian and English"
+          class="btn-outline px-2 sm:px-2.5 py-1.5 text-xs"
+        >
+          <span data-lang-label>ID / EN</span>
+        </button>
+
+        <button
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Ganti tema gelap atau terang"
+          data-aria-id="Ganti tema gelap atau terang"
+          data-aria-en="Toggle dark or light theme"
+          class="btn-outline px-2 sm:px-2.5 py-1.5 text-xs"
+        >
+          <Moon size={14} stroke-width={1.75} class="theme-icon-dark text-[var(--accent)]" aria-hidden="true" />
+          <Sun size={14} stroke-width={1.75} class="theme-icon-light text-[var(--on-accent)]" aria-hidden="true" />
+          <span data-theme-label class="hidden min-[400px]:inline">GELAP</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-trigger"
+          aria-expanded="false"
+          aria-controls="mobile-nav-sheet"
+          aria-label="Buka menu navigasi"
+          data-aria-id="Buka menu navigasi"
+          data-aria-en="Open navigation menu"
+          class="btn-outline lg:hidden px-2.5 sm:px-3 py-1.5 text-xs font-semibold"
+        >
+          <span class="burger-bars" aria-hidden="true">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+          </span>
+          <span data-i18n-id="MENU" data-i18n-en="MENU">MENU</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-nav-backdrop"
+  hidden
+  aria-hidden="true"
+  class="mobile-nav-backdrop fixed inset-0 z-[68] bg-[var(--scrim)] backdrop-blur-[2px]"
+></div>
+
+<div
+  id="mobile-nav-sheet"
+  hidden
+  data-lenis-prevent
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu navigasi seluler"
+  data-aria-id="Menu navigasi seluler"
+  data-aria-en="Mobile navigation menu"
+  class="mobile-nav-sheet fixed inset-y-0 right-0 z-[70] w-full sm:w-[min(92vw,440px)] bg-[var(--bg-canvas)] sm:border-l sm:border-[var(--border-interactive)] text-[var(--text-primary)] flex flex-col justify-between p-6 overflow-y-auto"
+>
+  <div data-mobile-sheet-header class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+    <div class="flex items-center gap-3">
+      <BrandLogo size="md" />
+      <span class="font-mono-tech text-xs text-[var(--text-muted)]" data-jkt-clock>00:00:00 WIB</span>
+    </div>
+    <button
+      type="button"
+      id="mobile-menu-close"
+      class="btn-outline px-3 text-xs"
+    >
+      <X size={15} stroke-width={1.75} aria-hidden="true" />
+      <span data-i18n-id="TUTUP" data-i18n-en="CLOSE">TUTUP</span>
+    </button>
+  </div>
+
+  <nav
+    aria-label="Daftar bagian seluler"
+    data-aria-id="Daftar bagian seluler"
+    data-aria-en="Mobile section list"
+    class="my-auto py-6 flex flex-col gap-1.5"
+  >
+    {SECTIONS.map((sec) => (
+      <a
+        href={`#${sec.id}`}
+        data-mobile-nav-link
+        class="flex items-baseline justify-between min-h-[50px] border-b border-[var(--border-hairline)] py-2.5 text-[var(--text-primary)] no-underline hover:text-[var(--accent)]"
+      >
+        <span class="font-display text-4xl font-extrabold tracking-tight" data-i18n-id={sec.label.id} data-i18n-en={sec.label.en}>
+          {sec.label.id}
+        </span>
+        <span class="font-mono-tech text-sm text-[var(--accent)]">{sec.num}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div data-mobile-sheet-footer class="border-t border-[var(--border-hairline)] pt-4 flex flex-wrap items-center justify-between gap-3">
+    <a href={IDENTITY.cvUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">
+      <FileText size={15} stroke-width={1.75} aria-hidden="true" />
+      <span data-i18n-id="Buka Dokumen CV" data-i18n-en="Open CV Document">Buka Dokumen CV</span>
+    </a>
+    <a href={`mailto:${IDENTITY.email}`} class="font-mono-tech text-xs text-[var(--text-secondary)] underline underline-offset-4">
+      {IDENTITY.email}
+    </a>
+  </div>
+</div>

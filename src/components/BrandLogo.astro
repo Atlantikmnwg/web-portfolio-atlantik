@@ -1,0 +1,40 @@
+---
+import { IDENTITY } from '../data/portfolio';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'md', class: className = '' } = Astro.props;
+
+const heightClass =
+  size === 'sm'
+    ? 'h-6 w-auto'
+    : size === 'lg'
+      ? 'h-10 w-auto'
+      : 'h-8 w-auto';
+---
+
+<span class={`inline-flex items-center shrink-0 ${className}`}>
+  <img
+    src={IDENTITY.logo.darkSrc}
+    width={IDENTITY.logo.width}
+    height={IDENTITY.logo.height}
+    alt={IDENTITY.logo.alt.id}
+    data-alt-id={IDENTITY.logo.alt.id}
+    data-alt-en={IDENTITY.logo.alt.en}
+    decoding="async"
+    class={`logo-mark logo-dark block object-contain ${heightClass}`}
+  />
+  <img
+    src={IDENTITY.logo.lightSrc}
+    width={IDENTITY.logo.width}
+    height={IDENTITY.logo.height}
+    alt={IDENTITY.logo.alt.id}
+    data-alt-id={IDENTITY.logo.alt.id}
+    data-alt-en={IDENTITY.logo.alt.en}
+    decoding="async"
+    class={`logo-mark logo-light block object-contain ${heightClass}`}
+  />
+</span>

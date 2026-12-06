@@ -1,0 +1,228 @@
+---
+import { CERTIFICATIONS, EDUCATION, EXPERIENCES, SKILL_GROUPS } from '../data/portfolio';
+---
+
+<section id="experience" class="section-rule section-pad">
+  <div class="container-editorial">
+    <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8 border-b border-[var(--border-hairline)]">
+      <div class="lg:col-span-7">
+        <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
+          [05] <span data-i18n-id="PENGALAMAN, PENDIDIKAN & SERTIFIKASI" data-i18n-en="EXPERIENCE, EDUCATION & CREDENTIALS">PENGALAMAN, PENDIDIKAN &amp; SERTIFIKASI</span>
+        </p>
+        <h2 data-split-heading class="m-0 font-display text-5xl sm:text-6xl md:text-7xl font-black leading-[0.98] sm:leading-[0.94] tracking-tight text-[var(--text-primary)]">
+          <span data-i18n-id="CATATAN" data-i18n-en="ARCHIVAL">CATATAN</span>{' '}
+          <span class="font-serif-accent font-normal" data-i18n-id="Riwayat" data-i18n-en="Ledger">Riwayat</span>
+        </h2>
+      </div>
+      <p
+        class="lg:col-span-5 m-0 text-sm sm:text-base text-[var(--text-secondary)]"
+        data-i18n-id="Rekam jejak magang QA & UI/UX, operasional bisnis ritel, relawan dokumentasi, pendidikan Informatika, serta 6 lencana resmi Cisco dan Red Hat."
+        data-i18n-en="Track record across QA & UI/UX internship work, retail operations, volunteer videography, Informatics studies, and six verified Cisco and Red Hat credentials."
+      >
+        Rekam jejak magang QA &amp; UI/UX, operasional bisnis ritel, relawan dokumentasi, pendidikan Informatika, serta 6 lencana resmi Cisco dan Red Hat.
+      </p>
+    </div>
+
+    <!-- Mobile/Tablet (< 1024px) 2-Tab Ledger Switcher (both columns show simultaneously on lg+) -->
+    <div
+      class="mt-5 grid grid-cols-2 gap-2 lg:hidden"
+      role="tablist"
+      aria-label="Pilih tab catatan riwayat"
+      data-aria-id="Pilih tab catatan riwayat"
+      data-aria-en="Switch archival ledger view"
+    >
+      <button
+        type="button"
+        role="tab"
+        data-ledger-tab="history"
+        aria-selected="true"
+        aria-pressed="true"
+        class="btn-outline px-3 py-2 text-xs"
+      >
+        <span data-i18n-id="Pengalaman & Pendidikan" data-i18n-en="Experience & Education">Pengalaman &amp; Pendidikan</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-ledger-tab="credentials"
+        aria-selected="false"
+        aria-pressed="false"
+        class="btn-outline px-3 py-2 text-xs"
+      >
+        <span data-i18n-id="Keahlian & 6 Sertifikasi" data-i18n-en="Skills & 6 Certifications">Keahlian &amp; 6 Sertifikasi</span>
+      </button>
+    </div>
+
+    <div class="mt-5 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10" id="experience-ledger" data-ledger-active="history">
+      <div class="lg:col-span-6 space-y-6 sm:space-y-8 ledger-pane" data-ledger-pane="history">
+        <div>
+          <h3
+            class="m-0 mb-3 sm:mb-4 font-mono-tech text-xs font-bold text-[var(--accent)] uppercase"
+            data-i18n-id="PENGALAMAN KERJA & ORGANISASI"
+            data-i18n-en="EXPERIENCE & VOLUNTEERING"
+          >
+            PENGALAMAN KERJA &amp; ORGANISASI
+          </h3>
+
+          <div data-motion-group class="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+            {EXPERIENCES.map((exp) => (
+              <article data-motion-item class="py-3.5 sm:py-5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+                  <span class="text-[var(--text-primary)] font-semibold" data-i18n-id={exp.period.id} data-i18n-en={exp.period.en}>
+                    {exp.period.id}
+                  </span>
+                  <span
+                    class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]"
+                    data-i18n-id={exp.type.id}
+                    data-i18n-en={exp.type.en}
+                  >
+                    {exp.type.id}
+                  </span>
+                </div>
+
+                <div>
+                  <p
+                    class="m-0 font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] leading-tight"
+                    data-i18n-id={exp.role.id}
+                    data-i18n-en={exp.role.en}
+                  >
+                    {exp.role.id}
+                  </p>
+                  <p class="m-0 mt-0.5 font-mono-tech text-xs text-[var(--accent)]">
+                    {exp.org}
+                  </p>
+                </div>
+
+                <p
+                  class="m-0 text-sm leading-relaxed text-[var(--text-secondary)]"
+                  data-i18n-id={exp.description.id}
+                  data-i18n-en={exp.description.en}
+                >
+                  {exp.description.id}
+                </p>
+
+                {exp.links && exp.links.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-4 pt-1">
+                    {exp.links.map((item) => (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[44px] items-center font-mono-tech text-xs text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4 hover:text-[var(--accent)]"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3
+            class="m-0 mb-4 font-mono-tech text-xs font-bold text-[var(--accent)] uppercase"
+            data-i18n-id="PENDIDIKAN"
+            data-i18n-en="EDUCATION"
+          >
+            PENDIDIKAN
+          </h3>
+
+          <div class="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+            {EDUCATION.map((edu) => (
+              <article class="py-4 space-y-1.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <p class="m-0 font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                    {edu.institution}
+                  </p>
+                  <span class="font-mono-tech text-xs text-[var(--text-muted)]">{edu.period}</span>
+                </div>
+                <p
+                  class="m-0 font-mono-tech text-xs text-[var(--accent)]"
+                  data-i18n-id={edu.degree.id}
+                  data-i18n-en={edu.degree.en}
+                >
+                  {edu.degree.id}
+                </p>
+                <p
+                  class="m-0 text-sm text-[var(--text-secondary)]"
+                  data-i18n-id={edu.detail.id}
+                  data-i18n-en={edu.detail.en}
+                >
+                  {edu.detail.id}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6 sm:space-y-8 ledger-pane" data-ledger-pane="credentials">
+        <div>
+          <h3
+            class="m-0 mb-4 font-mono-tech text-xs font-bold text-[var(--accent)] uppercase"
+            data-i18n-id="MATRIKS KEAHLIAN & PERANGKAT"
+            data-i18n-en="CAPABILITIES & TOOLING"
+          >
+            MATRIKS KEAHLIAN &amp; PERANGKAT
+          </h3>
+
+          <div data-motion-group class="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4">
+            {SKILL_GROUPS.map((group) => (
+              <div data-motion-item data-hover-card class="min-w-0 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-3">
+                <p
+                  class="m-0 font-mono-tech text-xs font-semibold text-[var(--text-primary)] border-b border-[var(--border-hairline)] pb-2"
+                  data-i18n-id={group.title.id}
+                  data-i18n-en={group.title.en}
+                >
+                  {group.title.id}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <span class="max-w-full break-words border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 font-mono-tech text-[11px] text-[var(--text-secondary)]">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3
+            class="m-0 mb-4 font-mono-tech text-xs font-bold text-[var(--accent)] uppercase"
+            data-i18n-id="SERTIFIKASI RESMI (VERIFIKASI CREDLY)"
+            data-i18n-en="VERIFIED CERTIFICATIONS (CREDLY)"
+          >
+            SERTIFIKASI RESMI (VERIFIKASI CREDLY)
+          </h3>
+
+          <div data-motion-group class="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            {CERTIFICATIONS.map((cert) => (
+              <div data-motion-item class="flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 sm:gap-3 p-3.5 sm:p-4">
+                <div class="min-w-0">
+                  <p class="m-0 text-xs sm:text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                    {cert.title}
+                  </p>
+                  <p class="m-0 mt-0.5 font-mono-tech text-[10px] sm:text-xs text-[var(--text-muted)]">
+                    {cert.issuer} · {cert.year}
+                  </p>
+                </div>
+                <a
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs shrink-0"
+                >
+                  <span data-i18n-id="Verifikasi" data-i18n-en="Verify">Verifikasi</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

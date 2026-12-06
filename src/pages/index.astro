@@ -1,0 +1,154 @@
+---
+import '@fontsource/big-shoulders-display/700';
+import '@fontsource/big-shoulders-display/800';
+import '@fontsource/big-shoulders-display/900';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+
+import { IDENTITY, SOCIAL_LINKS } from '../data/portfolio';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import VernierScrollbar from '../components/VernierScrollbar.astro';
+import HeroKinetic from '../components/HeroKinetic.astro';
+import WorksSection from '../components/WorksSection.astro';
+import PostersSection from '../components/PostersSection.astro';
+import MotionSection from '../components/MotionSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const siteOrigin = Astro.site ?? new URL('https://atlantik.pages.dev');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL('/og-image.png', siteOrigin).toString();
+const pageTitle = 'Atlantik | UI/UX Designer, Desainer Poster & Engineer Multidisiplin';
+const pageDescription =
+  'Portfolio Lintas Atlantik Mannawang (Atlantik): UI/UX Designer Pusdatin Kemenag RI, kurasi 7+ seri poster otomotif & edit foto, 21+ editan video pilihan, Koor PDD KKN Arkanawasena 275, Full-Stack Developer, dan QA Engineer berbasis di Jakarta.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonicalUrl,
+  name: pageTitle,
+  description: pageDescription,
+  mainEntity: {
+    '@type': 'Person',
+    name: IDENTITY.fullName,
+    alternateName: 'Atlantik',
+    url: canonicalUrl,
+    image: new URL(IDENTITY.portrait.src, siteOrigin).toString(),
+    jobTitle: 'QA Engineer & UI/UX Designer Intern',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Pusdatin Kementerian Agama Republik Indonesia'
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'UIN Syarif Hidayatullah Jakarta'
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Jakarta',
+      addressCountry: 'ID'
+    },
+    sameAs: SOCIAL_LINKS.map((item) => item.url)
+  }
+};
+---
+
+<!doctype html>
+<html lang="id" data-theme="dark" data-lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={IDENTITY.fullName} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0E0E0C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Atlantik Portfolio" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portfolio Lintas Atlantik Mannawang (Atlantik): UI/UX Design, Automotive Posters, Video Editing, Full-Stack & QA" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/favicon-dark.png" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('atlantik-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+          var l = localStorage.getItem('atlantik-lang');
+          if (l === 'en' || l === 'id') {
+            document.documentElement.setAttribute('data-lang', l);
+            document.documentElement.setAttribute('lang', l);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <Preloader />
+    <Header />
+    <VernierScrollbar />
+
+    <main id="main-content" tabindex="-1" class="page-shell">
+      <HeroKinetic />
+      <WorksSection />
+      <PostersSection />
+      <MotionSection />
+      <ExperienceSection />
+      <ContactFooter />
+    </main>
+
+    <SiteFooter />
+
+    <script>
+      import { initThemeAndLang } from '../scripts/i18n-theme';
+      import { initSmoothScroll } from '../scripts/smooth-scroll';
+      import { initPreloader } from '../scripts/preloader';
+      import { initVernierScrollbar } from '../scripts/vernier-scrollbar';
+      import { initKineticHero } from '../scripts/kinetic-hero';
+      import { initInteractions } from '../scripts/interactions';
+      import { initAnimations } from '../scripts/animations';
+
+      initThemeAndLang();
+      initSmoothScroll();
+      initPreloader();
+      initVernierScrollbar();
+      initKineticHero();
+      initInteractions();
+      initAnimations();
+    </script>
+  </body>
+</html>

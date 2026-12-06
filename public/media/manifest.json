@@ -1,0 +1,310 @@
+{
+  "logo": {
+    "dark": {
+      "path": "/media/logo/lan-dark.webp",
+      "width": 452,
+      "height": 290,
+      "bytes": 27894
+    },
+    "light": {
+      "path": "/media/logo/lan-light.webp",
+      "width": 452,
+      "height": 290,
+      "bytes": 18944
+    }
+  },
+  "profile": {
+    "path": "/media/profile/atlantik-portrait.webp",
+    "width": 900,
+    "height": 1200,
+    "bytes": 86490
+  },
+  "posters": {
+    "lambo-st-evo2-1": {
+      "path": "/media/posters/lambo-st-evo2-1.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 227508
+    },
+    "lambo-st-evo2-2": {
+      "path": "/media/posters/lambo-st-evo2-2.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 190472
+    },
+    "lambo-st-evo2-3": {
+      "path": "/media/posters/lambo-st-evo2-3.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 171736
+    },
+    "lambo-st-evo2-4": {
+      "path": "/media/posters/lambo-st-evo2-4.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 140232
+    },
+    "lambo-st-evo2-5": {
+      "path": "/media/posters/lambo-st-evo2-5.webp",
+      "width": 1080,
+      "height": 1350,
+      "bytes": 109010
+    },
+    "bmw-m4-csl-front": {
+      "path": "/media/posters/bmw-m4-csl-front.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 366076
+    },
+    "bmw-m4-csl-back": {
+      "path": "/media/posters/bmw-m4-csl-back.webp",
+      "width": 1043,
+      "height": 1466,
+      "bytes": 211254
+    },
+    "amg-gt-bs-front": {
+      "path": "/media/posters/amg-gt-bs-front.webp",
+      "width": 1200,
+      "height": 1702,
+      "bytes": 230898
+    },
+    "amg-gt-bs-back": {
+      "path": "/media/posters/amg-gt-bs-back.webp",
+      "width": 1200,
+      "height": 1702,
+      "bytes": 167538
+    },
+    "porsche-gt3-rs": {
+      "path": "/media/posters/porsche-gt3-rs.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 196380
+    },
+    "mclaren-765lt": {
+      "path": "/media/posters/mclaren-765lt.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 140980
+    },
+    "ferrari-458-lbwk": {
+      "path": "/media/posters/ferrari-458-lbwk.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 196092
+    },
+    "mazda-787b": {
+      "path": "/media/posters/mazda-787b.webp",
+      "width": 1200,
+      "height": 1703,
+      "bytes": 247934
+    },
+    "kkn-ebook-front": {
+      "path": "/media/posters/kkn-ebook-front.webp",
+      "width": 1200,
+      "height": 1697,
+      "bytes": 181374
+    },
+    "kkn-ebook-back": {
+      "path": "/media/posters/kkn-ebook-back.webp",
+      "width": 1200,
+      "height": 1697,
+      "bytes": 385046
+    }
+  },
+  "projects": {
+    "pusaka-kemenag": {
+      "path": "/media/projects/pusaka-kemenag.webp",
+      "width": 1440,
+      "height": 900,
+      "bytes": 67382
+    },
+    "pusaka-design-system": {
+      "path": "/media/projects/pusaka-design-system.webp",
+      "width": 1440,
+      "height": 900,
+      "bytes": 72278
+    },
+    "neraca-aljabar": {
+      "path": "/media/projects/neraca-aljabar.webp",
+      "width": 1440,
+      "height": 900,
+      "bytes": 54610
+    },
+    "epub-arab-to-video": {
+      "path": "/media/projects/epub-arab-to-video.webp",
+      "width": 1280,
+      "height": 760,
+      "bytes": 36214
+    }
+  },
+  "videos": {
+    "2025-after-movie": {
+      "src": "/media/videos/2025-after-movie.mp4",
+      "poster": "/media/videos/posters/2025-after-movie.webp",
+      "width": 640,
+      "height": 360,
+      "duration": 70,
+      "bytes": 20846714
+    },
+    "super-japan-505": {
+      "src": "/media/videos/super-japan-505.mp4",
+      "poster": "/media/videos/posters/super-japan-505.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 25,
+      "bytes": 23189657
+    },
+    "bimmer": {
+      "src": "/media/videos/bimmer.mp4",
+      "poster": "/media/videos/posters/bimmer.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 38,
+      "bytes": 34430438
+    },
+    "m3-m4": {
+      "src": "/media/videos/m3-m4.mp4",
+      "poster": "/media/videos/posters/m3-m4.webp",
+      "width": 960,
+      "height": 720,
+      "duration": 31,
+      "bytes": 24652279
+    },
+    "e92-blue": {
+      "src": "/media/videos/e92-blue.mp4",
+      "poster": "/media/videos/posters/e92-blue.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 19,
+      "bytes": 15105267
+    },
+    "surreal": {
+      "src": "/media/videos/surreal.mp4",
+      "poster": "/media/videos/posters/surreal.webp",
+      "width": 960,
+      "height": 720,
+      "duration": 44,
+      "bytes": 30443244
+    },
+    "pna": {
+      "src": "/media/videos/pna.mp4",
+      "poster": "/media/videos/posters/pna.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 23,
+      "bytes": 19872945
+    },
+    "m3-kisses": {
+      "src": "/media/videos/m3-kisses.mp4",
+      "poster": "/media/videos/posters/m3-kisses.webp",
+      "width": 960,
+      "height": 720,
+      "duration": 20,
+      "bytes": 15908697
+    },
+    "is300": {
+      "src": "/media/videos/is300.mp4",
+      "poster": "/media/videos/posters/is300.webp",
+      "width": 960,
+      "height": 720,
+      "duration": 17,
+      "bytes": 17889134
+    },
+    "time-trend": {
+      "src": "/media/videos/time-trend.mp4",
+      "poster": "/media/videos/posters/time-trend.webp",
+      "width": 540,
+      "height": 960,
+      "duration": 14,
+      "bytes": 13269283
+    },
+    "rx7-lbwk": {
+      "src": "/media/videos/rx7-lbwk.mp4",
+      "poster": "/media/videos/posters/rx7-lbwk.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 26,
+      "bytes": 8253705
+    },
+    "porsche-engineers": {
+      "src": "/media/videos/porsche-engineers.mp4",
+      "poster": "/media/videos/posters/porsche-engineers.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 22,
+      "bytes": 6081751
+    },
+    "bulls-and-horses": {
+      "src": "/media/videos/bulls-and-horses.mp4",
+      "poster": "/media/videos/posters/bulls-and-horses.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 16,
+      "bytes": 4471817
+    },
+    "limerence": {
+      "src": "/media/videos/limerence.mp4",
+      "poster": "/media/videos/posters/limerence.webp",
+      "width": 960,
+      "height": 720,
+      "duration": 35,
+      "bytes": 6881633
+    },
+    "i-need-you": {
+      "src": "/media/videos/i-need-you.mp4",
+      "poster": "/media/videos/posters/i-need-you.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 38,
+      "bytes": 8817893
+    },
+    "im-here": {
+      "src": "/media/videos/im-here.mp4",
+      "poster": "/media/videos/posters/im-here.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 19,
+      "bytes": 5361550
+    },
+    "kiss-the-ground": {
+      "src": "/media/videos/kiss-the-ground.mp4",
+      "poster": "/media/videos/posters/kiss-the-ground.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 20,
+      "bytes": 5656697
+    },
+    "low-enough": {
+      "src": "/media/videos/low-enough.mp4",
+      "poster": "/media/videos/posters/low-enough.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 37,
+      "bytes": 8504379
+    },
+    "snazzy": {
+      "src": "/media/videos/snazzy.mp4",
+      "poster": "/media/videos/posters/snazzy.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 21,
+      "bytes": 5876200
+    },
+    "stunning": {
+      "src": "/media/videos/stunning.mp4",
+      "poster": "/media/videos/posters/stunning.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 21,
+      "bytes": 5373630
+    },
+    "timeless": {
+      "src": "/media/videos/timeless.mp4",
+      "poster": "/media/videos/posters/timeless.webp",
+      "width": 960,
+      "height": 540,
+      "duration": 21,
+      "bytes": 5556304
+    }
+  }
+}

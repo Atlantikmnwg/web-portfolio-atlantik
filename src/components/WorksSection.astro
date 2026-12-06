@@ -1,0 +1,472 @@
+---
+import { ExternalLink, Play, Search } from '@lucide/astro';
+import { PROJECTS } from '../data/portfolio';
+
+const flagships = PROJECTS.filter((p) => p.tier === 'flagship');
+const dossiers = PROJECTS.filter((p) => p.tier === 'dossier');
+
+const filterButtons = [
+  { id: 'all', label: { id: 'Semua (4)', en: 'All (4)' } },
+  { id: 'uiux', label: { id: 'UI/UX & Desain', en: 'UI/UX & Design' } },
+  { id: 'frontend', label: { id: 'Frontend', en: 'Frontend' } },
+  { id: 'fullstack', label: { id: 'Full-Stack & AI', en: 'Full-Stack & AI' } },
+  { id: 'qa', label: { id: 'QA & Testing', en: 'QA & Testing' } }
+];
+---
+
+<section id="works" class="section-rule section-pad">
+  <div class="container-editorial">
+    <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8 border-b border-[var(--border-hairline)]">
+      <div class="lg:col-span-7">
+        <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
+          [02] <span data-i18n-id="KARYA DIGITAL & REKAYASA" data-i18n-en="DIGITAL & ENGINEERING WORKS">KARYA DIGITAL &amp; REKAYASA</span>
+        </p>
+        <h2 data-split-heading class="m-0 font-display text-5xl sm:text-6xl md:text-7xl font-black leading-[0.98] sm:leading-[0.94] tracking-tight text-[var(--text-primary)]">
+          <span data-i18n-id="PROYEK" data-i18n-en="SELECTED">PROYEK</span>{' '}
+          <span class="font-serif-accent font-normal" data-i18n-id="Pilihan" data-i18n-en="Works">Pilihan</span>
+        </h2>
+      </div>
+      <p
+        class="lg:col-span-5 m-0 text-sm sm:text-base text-[var(--text-secondary)]"
+        data-i18n-id="Dari perombakan antarmuka layanan publik dan simulasi matematika interaktif hingga pipeline konversi multibahasa serta platform e-commerce."
+        data-i18n-en="From public-service superapp redesigns and interactive algebra simulations to multilingual video pipelines and full-stack retail systems."
+      >
+        Dari perombakan antarmuka layanan publik dan simulasi matematika interaktif hingga pipeline konversi multibahasa serta platform e-commerce.
+      </p>
+    </div>
+
+    <div class="mt-5 sm:mt-6 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+      <div
+        class="flex flex-wrap items-center gap-1.5 sm:gap-2"
+        role="group"
+        aria-label="Filter kategori proyek"
+        data-aria-id="Filter kategori proyek"
+        data-aria-en="Filter projects by discipline"
+      >
+        {filterButtons.map((btn, idx) => (
+          <button
+            type="button"
+            class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+            data-work-filter={btn.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span data-i18n-id={btn.label.id} data-i18n-en={btn.label.en}>
+              {btn.label.id}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end gap-2.5 sm:gap-3 w-full md:w-auto">
+        <div class="flex flex-col gap-1 min-w-[210px] flex-1">
+          <label
+            for="work-search"
+            class="font-mono-tech text-[11px] text-[var(--text-muted)]"
+            data-i18n-id="Cari proyek atau teknologi"
+            data-i18n-en="Search projects or stack"
+          >
+            Cari proyek atau teknologi
+          </label>
+          <div class="relative">
+            <Search size={14} stroke-width={1.75} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden="true" />
+            <input
+              id="work-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Pusaka, FastAPI, Next.js..."
+              data-placeholder-id="Pusaka, FastAPI, Next.js..."
+              data-placeholder-en="Pusaka, FastAPI, Next.js..."
+              class="min-h-[44px] w-full rounded-[2px] border border-[var(--border-interactive)] bg-[var(--bg-surface)] pl-9 pr-3 py-2 font-mono-tech text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            />
+          </div>
+        </div>
+        <p
+          id="work-count"
+          class="m-0 font-mono-tech text-xs text-[var(--text-muted)] sm:pb-2.5 whitespace-nowrap"
+          aria-live="polite"
+        >
+          4 / 4
+        </p>
+      </div>
+    </div>
+
+    <div
+      id="work-empty-state"
+      hidden
+      class="mt-6 border border-[var(--border-interactive)] bg-[var(--bg-surface)] p-6 text-center"
+      role="status"
+      aria-live="polite"
+    >
+      <p
+        class="m-0 font-display text-3xl font-extrabold text-[var(--text-primary)]"
+        data-i18n-id="TIDAK ADA PROYEK YANG COCOK"
+        data-i18n-en="NO MATCHING PROJECTS"
+      >
+        TIDAK ADA PROYEK YANG COCOK
+      </p>
+      <p
+        class="mt-2 mb-4 text-sm text-[var(--text-secondary)]"
+        data-i18n-id="Coba kata kunci teknologi lain atau kembalikan semua kategori proyek."
+        data-i18n-en="Try a different keyword or reset the discipline filter to view all projects."
+      >
+        Coba kata kunci teknologi lain atau kembalikan semua kategori proyek.
+      </p>
+      <button type="button" id="work-reset-btn" class="btn-primary text-xs">
+        <span data-i18n-id="Reset Filter" data-i18n-en="Reset Filter">Reset Filter</span>
+      </button>
+    </div>
+
+    <!-- Tier 1: Flagship Case Studies (Swipeable horizontal deck on <768px, vertical broadsheets on md+) -->
+    <p class="mt-5 mb-1.5 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING UNTUK MELIHAT STUDI KASUS (2)" data-i18n-en="SWIPE SIDEWAYS FOR CASE STUDIES (2)">
+      GESER KE SAMPING UNTUK MELIHAT STUDI KASUS (2)
+    </p>
+    <div class="mt-1 md:mt-8 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pt-1.5 pb-2 md:block md:overflow-visible md:pt-0 md:pb-0 md:space-y-8" id="works-flagship-list" data-motion-group>
+      {flagships.map((proj, idx) => {
+        const primaryImg = proj.images?.[0];
+        const reversed = idx % 2 === 1;
+        return (
+          <article
+            data-project-card
+            data-motion-item
+            data-hover-card
+            data-categories={proj.categories.join(',')}
+            data-search={`${proj.title} ${proj.stack.join(' ')} ${proj.summary.id} ${proj.summary.en}`.toLowerCase()}
+            class="w-[85vw] sm:w-[78vw] md:w-auto shrink-0 snap-start grid grid-cols-1 lg:grid-cols-12 border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+          >
+            <div class={`lg:col-span-7 p-3 sm:p-5 bg-[var(--bg-canvas)] ${reversed ? 'lg:order-2 lg:border-l' : 'lg:border-r'} border-b lg:border-b-0 border-[var(--border-hairline)]`}>
+              {primaryImg && (
+                <button
+                  type="button"
+                  data-open-case={proj.id}
+                  aria-label={`Buka studi kasus ${proj.title}`}
+                  data-aria-id={`Buka studi kasus ${proj.title}`}
+                  data-aria-en={`Open case study for ${proj.title}`}
+                  class="crop-frame block w-full p-0 text-left overflow-hidden group"
+                >
+                  <img
+                    src={primaryImg.src}
+                    width={primaryImg.width}
+                    height={primaryImg.height}
+                    alt={primaryImg.alt.id}
+                    data-alt-id={primaryImg.alt.id}
+                    data-alt-en={primaryImg.alt.en}
+                    loading="lazy"
+                    decoding="async"
+                    class="block w-full h-auto transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </button>
+              )}
+            </div>
+
+            <div class={`lg:col-span-5 p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 ${reversed ? 'lg:order-1' : ''}`}>
+              <div class="space-y-3 sm:space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+                  <span class="text-[var(--accent)] font-bold">CASE {proj.index}</span>
+                  <span class="text-[var(--text-muted)]" data-i18n-id={proj.period.id} data-i18n-en={proj.period.en}>
+                    {proj.period.id}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="m-0 font-display text-3xl sm:text-4xl font-extrabold leading-[0.95] text-[var(--text-primary)]">
+                    {proj.title}
+                  </h3>
+                  <p
+                    class="mt-1.5 mb-0 font-mono-tech text-[11px] sm:text-xs text-[var(--text-muted)]"
+                    data-i18n-id={proj.role.id}
+                    data-i18n-en={proj.role.en}
+                  >
+                    {proj.role.id}
+                  </p>
+                </div>
+
+                <p
+                  class="m-0 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]"
+                  data-i18n-id={proj.summary.id}
+                  data-i18n-en={proj.summary.en}
+                >
+                  {proj.summary.id}
+                </p>
+
+                <ul class="hidden sm:block m-0 pl-4 space-y-1.5 text-sm text-[var(--text-secondary)]">
+                  {proj.highlights.map((item) => (
+                    <li data-i18n-id={item.id} data-i18n-en={item.en}>
+                      {item.id}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="space-y-3 pt-3 sm:pt-4 border-t border-[var(--border-hairline)]">
+                <div class="flex flex-wrap gap-1.5">
+                  {proj.stack.map((tech) => (
+                    <span class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 sm:py-1 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-secondary)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-open-case={proj.id} class="btn-primary text-xs">
+                    <span data-i18n-id="Baca Catatan Kasus" data-i18n-en="Read Case Notes">
+                      Baca Catatan Kasus
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Tier 2: Full-Stack Engineering Dossiers (Swipeable deck on <768px, 2-col grid on md+) -->
+    <p class="mt-5 mb-1.5 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING UNTUK DOSSIER FULL-STACK (2)" data-i18n-en="SWIPE SIDEWAYS FOR FULL-STACK DOSSIERS (2)">
+      GESER KE SAMPING UNTUK DOSSIER FULL-STACK (2)
+    </p>
+    <div class="mt-1 md:mt-8 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pt-1.5 pb-2 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pt-0 md:pb-0" id="works-dossier-list" data-motion-group>
+      {dossiers.map((proj) => {
+        const previewImg = proj.images?.[0];
+        return (
+          <article
+            data-project-card
+            data-motion-item
+            data-hover-card
+            data-categories={proj.categories.join(',')}
+            data-search={`${proj.title} ${proj.stack.join(' ')} ${proj.summary.id} ${proj.summary.en}`.toLowerCase()}
+            class="w-[85vw] sm:w-[78vw] md:w-auto shrink-0 snap-start border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
+          >
+            <div class="space-y-3.5 sm:space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs border-b border-[var(--border-hairline)] pb-2.5">
+                <span class="text-[var(--accent)] font-bold">DOSSIER {proj.index}</span>
+                <span class="text-[var(--text-muted)]" data-i18n-id={proj.period.id} data-i18n-en={proj.period.en}>
+                  {proj.period.id}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="m-0 font-display text-2xl sm:text-4xl font-extrabold leading-[0.95] text-[var(--text-primary)]">
+                  {proj.title}
+                </h3>
+                <p
+                  class="mt-1.5 mb-0 font-mono-tech text-[11px] sm:text-xs text-[var(--text-muted)]"
+                  data-i18n-id={proj.role.id}
+                  data-i18n-en={proj.role.en}
+                >
+                  {proj.role.id}
+                </p>
+              </div>
+
+              {/* Compact UI Preview: Real local Next.js screenshot for EPUB-to-Video */}
+              {proj.id === 'epub-arab-to-video' && previewImg && (
+                <div class="space-y-2">
+                  <div class="crop-frame overflow-hidden bg-[var(--bg-canvas)] aspect-[16/9]">
+                    <img
+                      src={previewImg.src}
+                      width={previewImg.width}
+                      height={previewImg.height}
+                      alt={previewImg.alt.id}
+                      data-alt-id={previewImg.alt.id}
+                      data-alt-en={previewImg.alt.en}
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono-tech text-[10px] text-[var(--text-muted)]">
+                    <span>EPUB Extract</span>
+                    <span class="text-[var(--accent)]">&gt;</span>
+                    <span>Gemini 7-Lang</span>
+                    <span class="text-[var(--accent)]">&gt;</span>
+                    <span>ElevenLabs TTS</span>
+                    <span class="text-[var(--accent)]">&gt;</span>
+                    <span>FFmpeg MP4</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Compact Dual-App UI Preview for Toko Juara Kelas (Storefront + Admin CMS from local repos) */}
+              {proj.id === 'toko-juara-kelas' && (
+                <div class="crop-frame bg-[var(--bg-canvas)] p-5 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-[10px] text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-1.5">
+                    <span class="text-[var(--accent)] font-semibold" data-i18n-id="DUAL-APP NEXT.JS UI" data-i18n-en="DUAL-APP NEXT.JS UI">
+                      DUAL-APP NEXT.JS UI
+                    </span>
+                    <span>STOREFRONT + ADMIN CMS</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-2.5">
+                    <div class="min-w-0 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-1.5">
+                      <p class="m-0 font-mono-tech text-[10px] font-bold text-[var(--text-primary)]">
+                        website-store
+                      </p>
+                      <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2 space-y-1">
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--accent)] break-words">Toko Juara Kelas · Banner</p>
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--text-secondary)] break-words">Produk Unggulan Grid</p>
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--text-muted)] break-words">Preview Modal + Chat WA</p>
+                      </div>
+                    </div>
+                    <div class="min-w-0 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 space-y-1.5">
+                      <p class="m-0 font-mono-tech text-[10px] font-bold text-[var(--text-primary)]">
+                        website-admin
+                      </p>
+                      <div class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2 space-y-1">
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--accent)] break-words">Clerk Auth · StoreSwitcher</p>
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--text-secondary)] break-words">Banners · Categories · Products</p>
+                        <p class="m-0 font-mono-tech text-[10px] text-[var(--text-muted)] break-words">DataTable CRUD + REST API</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <p
+                class="m-0 text-sm leading-relaxed text-[var(--text-secondary)]"
+                data-i18n-id={proj.summary.id}
+                data-i18n-en={proj.summary.en}
+              >
+                {proj.summary.id}
+              </p>
+
+              {proj.metrics && (
+                <dl class="m-0 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4 gap-2">
+                  {proj.metrics.map((m) => (
+                    <div class="min-w-0 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 sm:p-3">
+                      <dt class="font-mono-tech text-[10px] text-[var(--text-muted)] leading-tight break-words" data-i18n-id={m.label.id} data-i18n-en={m.label.en}>
+                        {m.label.id}
+                      </dt>
+                      <dd class="m-0 mt-1.5 font-display text-2xl font-extrabold text-[var(--accent)] tabular-nums leading-none">
+                        {m.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <ul class="hidden sm:block m-0 pl-4 space-y-1.5 text-sm text-[var(--text-secondary)]">
+                {proj.highlights.map((item) => (
+                  <li data-i18n-id={item.id} data-i18n-en={item.en}>
+                    {item.id}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-[var(--border-hairline)]">
+              <div class="flex flex-wrap gap-1.5">
+                {proj.stack.map((tech) => (
+                  <span class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 sm:py-1 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-secondary)]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                {proj.links.map((link, lIdx) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={lIdx === 0 ? 'btn-primary text-xs' : 'btn-outline text-xs'}
+                  >
+                    {link.kind === 'video' ? (
+                      <Play size={14} stroke-width={1.75} aria-hidden="true" />
+                    ) : (
+                      <ExternalLink size={14} stroke-width={1.75} aria-hidden="true" />
+                    )}
+                    <span data-i18n-id={link.label.id} data-i18n-en={link.label.en}>
+                      {link.label.id}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+
+  {flagships.map((proj) => (
+    <dialog
+      id={`case-dialog-${proj.id}`}
+      class="editorial-dialog"
+      aria-labelledby={`case-title-${proj.id}`}
+    >
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 sm:px-5 py-3.5">
+        <div class="flex-1 min-w-0 overflow-hidden">
+          <p class="m-0 font-mono-tech text-[11px] text-[var(--accent)]">CASE {proj.index}</p>
+          <h3 id={`case-title-${proj.id}`} class="m-0 font-display text-xl sm:text-3xl font-extrabold text-[var(--text-primary)] leading-tight line-clamp-2">
+            {proj.title}
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-close-dialog
+          class="btn-outline shrink-0 px-3 text-xs"
+          data-i18n-id="TUTUP"
+          data-i18n-en="CLOSE"
+        >
+          TUTUP
+        </button>
+      </div>
+
+      <div class="max-h-[calc(90dvh-84px)] overflow-y-auto p-4 sm:p-7 space-y-5" data-lenis-prevent>
+        {proj.images && (
+          <div class={`grid grid-cols-1 ${proj.images.length > 1 ? 'md:grid-cols-2' : ''} gap-4`}>
+            {proj.images.map((img) => (
+              <figure class="m-0 border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                <img
+                  src={img.src}
+                  width={img.width}
+                  height={img.height}
+                  alt={img.alt.id}
+                  data-alt-id={img.alt.id}
+                  data-alt-en={img.alt.en}
+                  loading="lazy"
+                  decoding="async"
+                  class="block w-full h-auto"
+                />
+                <figcaption
+                  class="px-3 py-2 font-mono-tech text-xs text-[var(--text-muted)] border-t border-[var(--border-hairline)]"
+                  data-i18n-id={img.caption.id}
+                  data-i18n-en={img.caption.en}
+                >
+                  {img.caption.id}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {proj.caseNotes && (
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-2">
+              <p class="m-0 font-mono-tech text-xs font-bold text-[var(--accent)]" data-i18n-id="01 / KONTEKS" data-i18n-en="01 / CONTEXT">
+                01 / KONTEKS
+              </p>
+              <p class="m-0 text-sm text-[var(--text-secondary)]" data-i18n-id={proj.caseNotes.context.id} data-i18n-en={proj.caseNotes.context.en}>
+                {proj.caseNotes.context.id}
+              </p>
+            </div>
+            <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-2">
+              <p class="m-0 font-mono-tech text-xs font-bold text-[var(--accent)]" data-i18n-id="02 / PENDEKATAN" data-i18n-en="02 / APPROACH">
+                02 / PENDEKATAN
+              </p>
+              <p class="m-0 text-sm text-[var(--text-secondary)]" data-i18n-id={proj.caseNotes.approach.id} data-i18n-en={proj.caseNotes.approach.en}>
+                {proj.caseNotes.approach.id}
+              </p>
+            </div>
+            <div class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 space-y-2">
+              <p class="m-0 font-mono-tech text-xs font-bold text-[var(--accent)]" data-i18n-id="03 / HASIL" data-i18n-en="03 / OUTCOME">
+                03 / HASIL
+              </p>
+              <p class="m-0 text-sm text-[var(--text-secondary)]" data-i18n-id={proj.caseNotes.outcome.id} data-i18n-en={proj.caseNotes.outcome.en}>
+                {proj.caseNotes.outcome.id}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </dialog>
+  ))}
+</section>

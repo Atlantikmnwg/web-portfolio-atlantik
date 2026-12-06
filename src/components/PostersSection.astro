@@ -1,0 +1,392 @@
+---
+import { ChevronLeft, ChevronRight, X } from '@lucide/astro';
+import {
+  ALL_LIGHTBOX_PLATES,
+  DIPTYCH_POSTERS,
+  KKN_EBOOK_SPREAD,
+  LAMBO_PANORAMA,
+  SINGLE_POSTERS
+} from '../data/portfolio';
+
+const plateIndexById = new Map(ALL_LIGHTBOX_PLATES.map((p, idx) => [p.id, idx]));
+const totalPlates = String(ALL_LIGHTBOX_PLATES.length).padStart(2, '0');
+---
+
+<section id="posters" class="section-rule section-pad">
+  <div class="container-editorial">
+    <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8 border-b border-[var(--border-hairline)]">
+      <div class="lg:col-span-7">
+        <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
+          [03] <span data-i18n-id="ARSIP DESAIN GRAFIS, POSTER & EDIT FOTO" data-i18n-en="GRAPHIC DESIGN, POSTERS & PHOTO EDITING ARCHIVE">ARSIP DESAIN GRAFIS, POSTER &amp; EDIT FOTO</span>
+        </p>
+        <h2 data-split-heading class="m-0 font-display text-5xl sm:text-6xl md:text-7xl font-black leading-[0.98] sm:leading-[0.94] tracking-tight text-[var(--text-primary)]">
+          <span data-i18n-id="PAMERAN" data-i18n-en="POSTERS &">PAMERAN</span>{' '}
+          <span class="font-serif-accent font-normal" data-i18n-id="Poster & Edit Foto" data-i18n-en="Photo Edits">Poster &amp; Edit Foto</span>
+        </h2>
+      </div>
+      <p
+        class="lg:col-span-5 m-0 text-sm sm:text-base text-[var(--text-secondary)]"
+        data-i18n-id="Kurasi terbaik dari 7+ seri poster otomotif Photoshop serta edit foto sampul E-Book KKN Arkanawasena 275. Dari banyak karya desain dan olah foto yang saya garap, hanya pilihan favorit yang ditampilkan di sini; karya lainnya dapat dilihat di media sosial saya. Klik lembar mana saja untuk pratinjau penuh."
+        data-i18n-en="Curated favorites from 7+ Photoshop automotive poster series and the photo-edited KKN Arkanawasena 275 book cover. Out of many graphic and photo edits I have crafted, only my top picks are showcased here; see more on my social media. Click any plate to inspect full size."
+      >
+        Kurasi terbaik dari 7+ seri poster otomotif Photoshop serta edit foto sampul E-Book KKN Arkanawasena 275. Dari banyak karya desain dan olah foto yang saya garap, hanya pilihan favorit yang ditampilkan di sini; karya lainnya dapat dilihat di media sosial saya. Klik lembar mana saja untuk pratinjau penuh.
+      </p>
+    </div>
+
+    <!-- Series A: Mounted non-scrollable 5-panel panoramic Lamborghini strip -->
+    <div data-gsap-reveal class="mt-6 sm:mt-8 space-y-2.5 sm:space-y-3">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="m-0 font-mono-tech text-[11px] sm:text-xs text-[var(--accent)] font-semibold">
+            SERIES A · 5-PANEL PANORAMA (5400 x 1350)
+          </p>
+          <h3 class="m-0 mt-1 font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)]">
+            Lamborghini Huracan Super Trofeo EVO2
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          class="btn-outline px-3 py-1.5 text-xs"
+          data-open-lightbox={plateIndexById.get('lambo-1')}
+        >
+          <span data-i18n-id="Periksa Panel Penuh" data-i18n-en="Inspect Full Plates">
+            Periksa Panel Penuh
+          </span>
+        </button>
+      </div>
+
+      <div
+        id="lambo-panoramic-track"
+        class="panoramic-track"
+        role="region"
+        aria-label="Bentangan panorama 5 panel bersambung Lamborghini Huracan Super Trofeo EVO2"
+        data-aria-id="Bentangan panorama 5 panel bersambung Lamborghini Huracan Super Trofeo EVO2"
+        data-aria-en="Continuous 5-panel panoramic spread for Lamborghini Huracan Super Trofeo EVO2"
+      >
+        {LAMBO_PANORAMA.map((plate) => (
+          <button
+            type="button"
+            class="panoramic-panel"
+            data-open-lightbox={plateIndexById.get(plate.id)}
+            aria-label={`Buka ${plate.title} ${plate.label.id}`}
+            data-aria-id={`Buka ${plate.title} ${plate.label.id}`}
+            data-aria-en={`Open ${plate.title} ${plate.label.en}`}
+          >
+            <img
+              src={plate.src}
+              width={plate.width}
+              height={plate.height}
+              alt={plate.alt.id}
+              data-alt-id={plate.alt.id}
+              data-alt-en={plate.alt.en}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Series B & C: Connected 2-sheet Front + Back Cover Diptychs (2-up compact grid on mobile & desktop) -->
+    <div data-motion-group class="mt-6 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-8">
+      {DIPTYCH_POSTERS.map((pair, idx) => (
+        <div data-motion-item data-hover-card class="space-y-2 sm:space-y-3 min-w-0 max-w-full overflow-hidden">
+          <div class="flex flex-wrap items-baseline justify-between gap-1">
+            <div class="w-full sm:w-auto sm:flex-1 min-w-0 max-w-full overflow-hidden">
+              <p class="m-0 block w-full max-w-full font-mono-tech text-[10px] sm:text-xs text-[var(--accent)] font-semibold truncate">
+                SERIES {idx === 0 ? 'B' : 'C'} <span class="hidden sm:inline">· <span data-i18n-id={pair.subtitle.id} data-i18n-en={pair.subtitle.en}>{pair.subtitle.id}</span></span>
+              </p>
+              <h3 class="m-0 mt-0.5 sm:mt-1 block w-full max-w-full font-display text-xl sm:text-3xl font-extrabold text-[var(--text-primary)] truncate">
+                {pair.title}
+              </h3>
+            </div>
+            <span class="hidden sm:inline font-mono-tech text-[11px] text-[var(--text-muted)]">FRONT + BACK</span>
+          </div>
+
+          <div class="diptych-spread">
+            <button
+              type="button"
+              class="diptych-plate"
+              data-open-lightbox={plateIndexById.get(pair.front.id)}
+              aria-label={`Buka ${pair.title} Sampul Depan`}
+              data-aria-id={`Buka ${pair.title} Sampul Depan`}
+              data-aria-en={`Open ${pair.title} Front Cover`}
+            >
+              <img
+                src={pair.front.src}
+                width={pair.front.width}
+                height={pair.front.height}
+                alt={pair.front.alt.id}
+                data-alt-id={pair.front.alt.id}
+                data-alt-en={pair.front.alt.en}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="diptych-plate"
+              data-open-lightbox={plateIndexById.get(pair.back.id)}
+              aria-label={`Buka ${pair.title} Sampul Belakang`}
+              data-aria-id={`Buka ${pair.title} Sampul Belakang`}
+              data-aria-en={`Open ${pair.title} Back Cover`}
+            >
+              <img
+                src={pair.back.src}
+                width={pair.back.width}
+                height={pair.back.height}
+                alt={pair.back.alt.id}
+                data-alt-id={pair.back.alt.id}
+                data-alt-en={pair.back.alt.en}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Series D: Single Edition Print Wall (2-up compact grid on mobile, 4-up on desktop) -->
+    <div class="mt-9 sm:mt-14 space-y-3 sm:space-y-4">
+      <div data-gsap-reveal class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5 sm:pb-3">
+        <div>
+          <p class="m-0 font-mono-tech text-[11px] sm:text-xs text-[var(--accent)] font-semibold">
+            SERIES D · SINGLE PRINT PLATES
+          </p>
+          <h3 class="m-0 mt-1 font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)]">
+            <span data-i18n-id="Edisi Poster Tunggal" data-i18n-en="Single Poster Editions">Edisi Poster Tunggal</span>
+          </h3>
+        </div>
+        <span class="font-mono-tech text-xs text-[var(--text-muted)]">04 PLATES</span>
+      </div>
+
+      <div data-motion-group class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-start">
+        {SINGLE_POSTERS.map((plate, idx) => (
+          <div data-motion-item data-hover-card class={`space-y-1.5 sm:space-y-2 ${idx % 2 === 1 ? 'lg:mt-8' : ''}`}>
+            <button
+              type="button"
+              data-open-lightbox={plateIndexById.get(plate.id)}
+              aria-label={`Buka poster penuh ${plate.title}`}
+              data-aria-id={`Buka poster penuh ${plate.title}`}
+              data-aria-en={`Open full poster ${plate.title}`}
+              class="crop-frame block w-full p-0 overflow-hidden group"
+            >
+              <img
+                src={plate.src}
+                width={plate.width}
+                height={plate.height}
+                alt={plate.alt.id}
+                data-alt-id={plate.alt.id}
+                data-alt-en={plate.alt.en}
+                loading="lazy"
+                decoding="async"
+                class="block w-full h-auto transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
+            <div class="flex items-baseline justify-between gap-2 pt-0.5">
+              <p class="m-0 min-w-0 font-display text-lg sm:text-2xl font-extrabold text-[var(--text-primary)] leading-tight">{plate.title}</p>
+              <span class="shrink-0 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-muted)]">0{idx + 1}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Series E: Photo Editing & Editorial Cover Spread (KKN Arkanawasena 275 Koor PDD) -->
+    <div id="kkn-ebook-series" data-gsap-reveal class="mt-9 sm:mt-14 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-center">
+        <div class="md:col-span-5 min-w-0 space-y-3 sm:space-y-4">
+          <p class="m-0 font-mono-tech text-[11px] sm:text-xs font-semibold text-[var(--accent)]">
+            SERIES E · <span data-i18n-id="EDIT FOTO & DESAIN SAMPUL E-BOOK" data-i18n-en="PHOTO EDITING & E-BOOK COVER DESIGN">EDIT FOTO &amp; DESAIN SAMPUL E-BOOK</span>
+          </p>
+          <h3 class="m-0 font-display text-3xl sm:text-4xl md:text-3xl lg:text-5xl font-black leading-[0.96] text-[var(--text-primary)] break-words">
+            {KKN_EBOOK_SPREAD.title}
+          </h3>
+          <p
+            class="m-0 font-mono-tech text-[11px] sm:text-xs text-[var(--text-muted)]"
+            data-i18n-id={KKN_EBOOK_SPREAD.subtitle.id}
+            data-i18n-en={KKN_EBOOK_SPREAD.subtitle.en}
+          >
+            {KKN_EBOOK_SPREAD.subtitle.id}
+          </p>
+          <p
+            class="m-0 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]"
+            data-i18n-id={KKN_EBOOK_SPREAD.roleNote.id}
+            data-i18n-en={KKN_EBOOK_SPREAD.roleNote.en}
+          >
+            {KKN_EBOOK_SPREAD.roleNote.id}
+          </p>
+
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            {['Photo Compositing', 'Color Grading', 'Book Cover Layout', 'Koor PDD KKN 275'].map((tag) => (
+              <span class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 sm:py-1 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-secondary)]">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="btn-primary text-xs"
+              data-open-lightbox={plateIndexById.get(KKN_EBOOK_SPREAD.front.id)}
+            >
+              <span data-i18n-id="Sampul Depan" data-i18n-en="Front Cover">Sampul Depan</span>
+            </button>
+            <button
+              type="button"
+              class="btn-outline text-xs"
+              data-open-lightbox={plateIndexById.get(KKN_EBOOK_SPREAD.back.id)}
+            >
+              <span data-i18n-id="Sampul Belakang" data-i18n-en="Back Cover">Sampul Belakang</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-2" data-hover-card>
+          <div class="diptych-spread">
+            <button
+              type="button"
+              class="diptych-plate-a4"
+              data-open-lightbox={plateIndexById.get(KKN_EBOOK_SPREAD.front.id)}
+              aria-label={`Buka ${KKN_EBOOK_SPREAD.title} Sampul Depan`}
+              data-aria-id={`Buka ${KKN_EBOOK_SPREAD.title} Sampul Depan`}
+              data-aria-en={`Open ${KKN_EBOOK_SPREAD.title} Front Cover`}
+            >
+              <img
+                src={KKN_EBOOK_SPREAD.front.src}
+                width={KKN_EBOOK_SPREAD.front.width}
+                height={KKN_EBOOK_SPREAD.front.height}
+                alt={KKN_EBOOK_SPREAD.front.alt.id}
+                data-alt-id={KKN_EBOOK_SPREAD.front.alt.id}
+                data-alt-en={KKN_EBOOK_SPREAD.front.alt.en}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="diptych-plate-a4"
+              data-open-lightbox={plateIndexById.get(KKN_EBOOK_SPREAD.back.id)}
+              aria-label={`Buka ${KKN_EBOOK_SPREAD.title} Sampul Belakang`}
+              data-aria-id={`Buka ${KKN_EBOOK_SPREAD.title} Sampul Belakang`}
+              data-aria-en={`Open ${KKN_EBOOK_SPREAD.title} Back Cover`}
+            >
+              <img
+                src={KKN_EBOOK_SPREAD.back.src}
+                width={KKN_EBOOK_SPREAD.back.width}
+                height={KKN_EBOOK_SPREAD.back.height}
+                alt={KKN_EBOOK_SPREAD.back.alt.id}
+                data-alt-id={KKN_EBOOK_SPREAD.back.alt.id}
+                data-alt-en={KKN_EBOOK_SPREAD.back.alt.en}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-muted)]">
+            <span data-i18n-id="KIRI: SAMPUL DEPAN RESMI · KANAN: PROOF TATA LETAK SAMPUL BELAKANG" data-i18n-en="LEFT: OFFICIAL FRONT COVER · RIGHT: BACK COVER LAYOUT PROOF">
+              KIRI: SAMPUL DEPAN RESMI · KANAN: PROOF TATA LETAK SAMPUL BELAKANG
+            </span>
+            <span>A4 · 1200 x 1697</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exhibition Lightbox Dialog (Pinned Non-Wrapping Top-Right Controls on All 15 Plates) -->
+  <dialog
+    id="poster-lightbox"
+    class="editorial-dialog"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="flex items-center justify-between gap-2 sm:gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 sm:px-5 py-3.5">
+      <div class="flex-1 min-w-0 overflow-hidden">
+        <p id="lightbox-counter" class="m-0 font-mono-tech text-[11px] text-[var(--accent)]">01 / {totalPlates}</p>
+        <h3 id="lightbox-title" class="m-0 font-display text-lg sm:text-2xl md:text-3xl font-extrabold text-[var(--text-primary)] leading-tight line-clamp-2">
+          Poster
+        </h3>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          id="lightbox-prev"
+          aria-label="Poster sebelumnya"
+          data-aria-id="Poster sebelumnya"
+          data-aria-en="Previous poster"
+          class="btn-outline px-2.5 sm:px-3 text-xs"
+        >
+          <ChevronLeft size={15} stroke-width={1.75} aria-hidden="true" />
+          <span class="hidden sm:inline" data-i18n-id="Sebelumnya" data-i18n-en="Prev">Sebelumnya</span>
+        </button>
+        <button
+          type="button"
+          id="lightbox-next"
+          aria-label="Poster berikutnya"
+          data-aria-id="Poster berikutnya"
+          data-aria-en="Next poster"
+          class="btn-outline px-2.5 sm:px-3 text-xs"
+        >
+          <span class="hidden sm:inline" data-i18n-id="Berikutnya" data-i18n-en="Next">Berikutnya</span>
+          <ChevronRight size={15} stroke-width={1.75} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          data-close-dialog
+          aria-label="Tutup lightbox poster"
+          data-aria-id="Tutup lightbox poster"
+          data-aria-en="Close poster lightbox"
+          class="btn-primary px-2.5 sm:px-3 text-xs"
+        >
+          <X size={15} stroke-width={1.75} aria-hidden="true" />
+          <span class="hidden min-[420px]:inline" data-i18n-id="TUTUP" data-i18n-en="CLOSE">TUTUP</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex min-h-[300px] max-h-[calc(90dvh-76px)] items-center justify-center bg-[var(--bg-canvas)] p-3 sm:p-4 overflow-auto" data-lenis-prevent>
+      <p
+        id="lightbox-loading"
+        hidden
+        role="status"
+        class="m-0 font-mono-tech text-xs text-[var(--text-secondary)]"
+        data-i18n-id="Memuat lembar resolusi penuh..."
+        data-i18n-en="Loading full-resolution plate..."
+      >
+        Memuat lembar resolusi penuh...
+      </p>
+
+      <div id="lightbox-error" hidden role="alert" class="text-center space-y-3 p-6">
+        <p
+          class="m-0 font-mono-tech text-xs text-[var(--accent)]"
+          data-i18n-id="Gambar poster gagal dimuat."
+          data-i18n-en="Failed to load poster image."
+        >
+          Gambar poster gagal dimuat.
+        </p>
+        <button type="button" id="lightbox-retry" class="btn-outline text-xs">
+          <span data-i18n-id="Muat Ulang" data-i18n-en="Retry">Muat Ulang</span>
+        </button>
+      </div>
+
+      <img
+        id="lightbox-img"
+        src={ALL_LIGHTBOX_PLATES[0].src}
+        width={ALL_LIGHTBOX_PLATES[0].width}
+        height={ALL_LIGHTBOX_PLATES[0].height}
+        alt={ALL_LIGHTBOX_PLATES[0].alt.id}
+        class="max-h-[76dvh] w-auto max-w-full object-contain border border-[var(--border-hairline)]"
+      />
+    </div>
+  </dialog>
+
+  <script
+    type="application/json"
+    id="poster-plates-data"
+    set:html={JSON.stringify(ALL_LIGHTBOX_PLATES)}
+  />
+</section>

@@ -1,0 +1,28 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import { IDENTITY } from '../data/portfolio';
+import BrandLogo from './BrandLogo.astro';
+---
+
+<footer class="section-rule bg-[var(--bg-surface)]">
+  <div class="page-shell">
+    <div class="container-editorial py-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[var(--text-secondary)]">
+        <BrandLogo size="sm" />
+        <span>{IDENTITY.fullName}</span>
+        <span aria-hidden="true">·</span>
+        <span>Jakarta, Indonesia · 2026</span>
+      </div>
+
+      <button
+        type="button"
+        id="back-to-top-btn"
+        class="btn-primary px-4 py-2.5 text-xs font-bold tracking-wide shadow-[3px_3px_0_var(--text-primary)] hover:-translate-y-0.5 transition-transform"
+      >
+        <ArrowUp size={15} stroke-width={2.25} aria-hidden="true" />
+        <span data-i18n-id="KEMBALI KE ATAS" data-i18n-en="BACK TO TOP">KEMBALI KE ATAS</span>
+        <span class="border-l border-current/35 pl-2 font-mono-tech opacity-95">[01]</span>
+      </button>
+    </div>
+  </div>
+</footer>

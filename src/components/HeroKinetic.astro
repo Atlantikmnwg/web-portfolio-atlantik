@@ -1,0 +1,186 @@
+---
+import { FileText } from '@lucide/astro';
+import { IDENTITY } from '../data/portfolio';
+import BrandLogo from './BrandLogo.astro';
+
+const letters = IDENTITY.displayName.split('');
+---
+
+<section id="top" class="section-pad pt-5 sm:pt-8 lg:pt-12">
+  <div class="container-editorial">
+    <div
+      data-gsap-hero
+      class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-[var(--border-hairline)] pb-3 sm:pb-4 font-mono-tech text-[11px] sm:text-xs"
+    >
+      <div class="flex items-center gap-2 text-[var(--text-secondary)]">
+        <span class="text-[var(--accent)] font-bold">[01]</span>
+        <span data-i18n-id={IDENTITY.disciplines.id} data-i18n-en={IDENTITY.disciplines.en}>
+          {IDENTITY.disciplines.id}
+        </span>
+      </div>
+      <div class="text-[var(--text-primary)] font-medium">
+        <span data-i18n-id={IDENTITY.status.id} data-i18n-en={IDENTITY.status.en}>
+          {IDENTITY.status.id}
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-4 sm:mt-6 grid grid-cols-1 gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-10 items-start">
+      <div class="lg:col-span-8 flex flex-col gap-4 sm:gap-6 min-w-0">
+        <div
+          id="kinetic-stage"
+          data-gsap-hero
+          class="crop-frame p-5 sm:p-6 md:p-8 overflow-hidden"
+          data-kinetic-mode="magnet"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-7 font-mono-tech text-[10px] sm:text-[11px] text-[var(--text-muted)]">
+            <span
+              data-i18n-id="GERAKKAN KURSOR ATAU KLIK HURUF"
+              data-i18n-en="MOVE POINTER OR CLICK LETTERS"
+            >
+              GERAKKAN KURSOR ATAU KLIK HURUF
+            </span>
+            <span class="text-[var(--accent)] tabular-nums" id="kinetic-readout">MODE: MAGNET</span>
+          </div>
+
+          <h1 class="m-0 pt-3 sm:pt-5 pb-1">
+            <span class="sr-only">
+              Atlantik - Lintas Atlantik Mannawang, UI/UX Designer, Poster Artist, Full-Stack & QA Engineer
+            </span>
+            <span class="kinetic-word" id="kinetic-word" aria-hidden="true">
+              {letters.map((char, idx) => (
+                <span class="kinetic-glyph" data-glyph-idx={idx} data-stamped="false">
+                  {char}
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <div
+            class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-1.5 sm:gap-2"
+            role="toolbar"
+            aria-label="Kontrol taman tipografi kinetik"
+            data-aria-id="Kontrol taman tipografi kinetik"
+            data-aria-en="Kinetic typography playground controls"
+          >
+            <button
+              type="button"
+              class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              data-kinetic-btn="magnet"
+              aria-pressed="true"
+            >
+              MAGNET
+            </button>
+            <button
+              type="button"
+              class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              data-kinetic-btn="shear"
+              aria-pressed="false"
+            >
+              SHEAR
+            </button>
+            <button
+              type="button"
+              class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              data-kinetic-btn="stamp"
+              aria-pressed="false"
+            >
+              STAMP
+            </button>
+            <button
+              type="button"
+              class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs"
+              id="kinetic-reset"
+              data-i18n-id="RESET"
+              data-i18n-en="RESET"
+            >
+              RESET
+            </button>
+            <button
+              type="button"
+              class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs sm:ml-auto"
+              id="kinetic-pause"
+              aria-pressed="false"
+              data-i18n-id="JEDA GERAK"
+              data-i18n-en="PAUSE MOTION"
+            >
+              JEDA GERAK
+            </button>
+          </div>
+        </div>
+
+        <div data-gsap-hero class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-end pt-1">
+          <p
+            class="md:col-span-8 m-0 text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--text-secondary)]"
+            data-i18n-id={IDENTITY.bio.id}
+            data-i18n-en={IDENTITY.bio.en}
+          >
+            {IDENTITY.bio.id}
+          </p>
+
+          <div class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3">
+            <a href="#works" class="btn-primary w-full text-xs">
+              <span data-i18n-id="Lihat Karya Pilihan" data-i18n-en="View Selected Works">
+                Lihat Karya Pilihan
+              </span>
+            </a>
+            <a
+              href={IDENTITY.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline w-full text-xs"
+            >
+              <FileText size={15} stroke-width={1.75} aria-hidden="true" />
+              <span data-i18n-id="Buka Dokumen CV" data-i18n-en="Open CV Document">
+                Buka Dokumen CV
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact horizontal magazine card on mobile/tablet (< 1024px), full vertical archival plate on desktop -->
+      <aside
+        data-gsap-hero
+        data-hover-card
+        class="lg:col-span-4 crop-frame p-5 sm:p-5 grid grid-cols-1 min-[380px]:grid-cols-12 lg:grid-cols-1 gap-4 items-center"
+        aria-label="Profil ringkas Lintas Atlantik Mannawang"
+        data-aria-id="Profil ringkas Lintas Atlantik Mannawang"
+        data-aria-en="Profile summary of Lintas Atlantik Mannawang"
+      >
+        <div class="min-[380px]:col-span-5 sm:col-span-4 lg:col-span-1 relative overflow-hidden bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+          <img
+            src={IDENTITY.portrait.src}
+            width={IDENTITY.portrait.width}
+            height={IDENTITY.portrait.height}
+            alt={IDENTITY.portrait.alt.id}
+            data-alt-id={IDENTITY.portrait.alt.id}
+            data-alt-en={IDENTITY.portrait.alt.en}
+            fetchpriority="high"
+            decoding="sync"
+            class="block w-full h-auto object-cover"
+          />
+        </div>
+
+        <div class="min-w-0 min-[380px]:col-span-7 sm:col-span-8 lg:col-span-1 lg:pt-3 lg:border-t border-[var(--border-hairline)] space-y-1.5 sm:space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="m-0 min-w-0 font-display text-2xl sm:text-3xl lg:text-2xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.06]">
+              {IDENTITY.fullName}
+            </p>
+            <BrandLogo size="sm" />
+          </div>
+          <p class="m-0 font-mono-tech text-[11px] sm:text-xs text-[var(--text-muted)]">
+            UIN Syarif Hidayatullah Jakarta · Informatics &apos;27
+          </p>
+          <p
+            class="m-0 font-mono-tech text-[11px] sm:text-xs text-[var(--text-secondary)]"
+            data-i18n-id="Jakarta · QA & UI/UX Intern @ Pusdatin Kemenag RI"
+            data-i18n-en="Jakarta · QA & UI/UX Intern @ Pusdatin Kemenag RI"
+          >
+            Jakarta · QA &amp; UI/UX Intern @ Pusdatin Kemenag RI
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
