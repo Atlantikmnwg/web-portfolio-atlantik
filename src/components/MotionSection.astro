@@ -31,8 +31,10 @@ const catCounts = {
 };
 ---
 
+<!-- [Bagian 04: Reel Editan Video & KKN] Menampilkan pita teks berjalan, 21 video otomotif, & film KKN -->
 <section id="motion" class="section-rule section-pad">
   <div class="container-editorial">
+    <!-- [Bagian 04: Judul Seksi] Header [04] REEL Editan Video + tombol JEDA REEL -->
     <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8">
       <div class="lg:col-span-7">
         <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
@@ -65,7 +67,7 @@ const catCounts = {
     </div>
   </div>
 
-  <!-- Full-bleed right-to-left sliding kinetic filmstrip -->
+  <!-- [Bagian 04: Pita Film Berjalan] Strip teks kategori editing yang bergulir kanan-ke-kiri -->
   <div
     id="filmstrip-viewport"
     class="filmstrip-viewport"
@@ -98,7 +100,7 @@ const catCounts = {
   </div>
 
   <div class="container-editorial mt-7 sm:mt-10 space-y-7 sm:space-y-10">
-    <!-- PART A: Local Automotive Video Cinema Stage (Main Monitor + 4 Larger Height-Matched Live Loops + 2-Category Filter) -->
+    <!-- [Bagian 04A: Ruang Putar Video Otomotif] 1 monitor utama + 4 live loop + grid 21 klip -->
     <div id="car-reel-stage" data-gsap-reveal class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-hairline)] pb-3.5">
         <div>
@@ -120,7 +122,7 @@ const catCounts = {
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-        <!-- Main Screening Monitor (7 cols on desktop) -->
+        <!-- [Bagian 04A: Monitor Utama] Pemutar video besar + tombol Jeda, Suara, Prev/Next -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div class="crop-frame flex-1 bg-[#080807] overflow-hidden flex items-center justify-center">
             <div class="relative aspect-video w-full h-full flex items-center justify-center bg-[#080807]">
@@ -197,7 +199,7 @@ const catCounts = {
           </div>
         </div>
 
-        <!-- 4 Larger Live Auto-Playing Muted Monitors (2x2 wall height-matched to Main Monitor on desktop, 2x2 on mobile) -->
+        <!-- [Bagian 04A: 4 Monitor Live Loop] Grid 2x2 di kanan monitor utama (klik untuk putar di utama) -->
         <div class="lg:col-span-5 grid grid-cols-2 grid-rows-2 gap-2.5 sm:gap-3">
           {secondaryStageVideos.map((vid, idx) => (
             <button
@@ -243,7 +245,7 @@ const catCounts = {
         </div>
       </div>
 
-      <!-- Filterable 21-Clip Selector Wall (2 Game Filters: GTA 5 (FiveM) & Assetto Corsa + All) -->
+      <!-- [Bagian 04A: Daftar 21 Klip & Filter Game] Tombol Semua / GTA 5 (FiveM) / Assetto Corsa -->
       <div class="space-y-3.5 pt-4 border-t border-[var(--border-hairline)]">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div
@@ -325,7 +327,7 @@ const catCounts = {
       </div>
     </div>
 
-    <!-- PART B: Personal YouTube & TikTok Channels + Featured Walkthroughs -->
+    <!-- [Bagian 04B: Kanal Pribadi & Video Pilihan] Kartu YouTube @Atlantikmnwg, TikTok @azurogz, & 2 video unggulan -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6" data-motion-group>
       <div class="lg:col-span-5 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
         {MOTION_CHANNELS.map((ch, idx) => (
@@ -408,7 +410,7 @@ const catCounts = {
       </div>
     </div>
 
-    <!-- PART C: KKN Arkanawasena 275 · KOOR PDD Production Showcase (YouTube Muted Autoplay + Full Watch Links) -->
+    <!-- [Bagian 04C: Produksi KKN Arkanawasena 275] Embed Film Dokumenter & After Movie + 3 kanal resmi KKN -->
     <div id="kkn-pdd-showcase" data-gsap-reveal class="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-8 space-y-6 sm:space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end border-b border-[var(--border-hairline)] pb-5 sm:pb-6">
         <div class="lg:col-span-7 space-y-2">
@@ -440,7 +442,7 @@ const catCounts = {
         </div>
       </div>
 
-      <!-- 2 Embedded YouTube Films (Swipeable 2-card deck on <768px, side-by-side 2-col on md+) -->
+      <!-- [Bagian 04C: 2 Film YouTube KKN] Kartu Video Dokumenter & After Movie (geser di HP, 2 kolom di desktop) -->
       <p class="m-0 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING: FILM DOKUMENTER & AFTER MOVIE (2)" data-i18n-en="SWIPE SIDEWAYS: DOCUMENTARY & AFTER MOVIE (2)">
         GESER KE SAMPING: FILM DOKUMENTER &amp; AFTER MOVIE (2)
       </p>
@@ -528,7 +530,7 @@ const catCounts = {
         ))}
       </div>
 
-      <!-- 3 Official KKN Arkanawasena 275 Social Channels (Stacked < 400px, horizontal 400-539px, 3-up cards >= 540px) -->
+      <!-- [Bagian 04C: 3 Kanal Resmi KKN] Tautan YouTube, Instagram, & TikTok KKN Arkanawasena 275 -->
       <div class="grid grid-cols-1 min-[540px]:grid-cols-3 gap-2.5 sm:gap-3" data-motion-group>
         {KKN_PDD_SHOWCASE.channels.map((ch, idx) => (
           <div data-motion-item data-hover-card class="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 sm:p-4 flex flex-col min-[400px]:flex-row min-[540px]:flex-col items-stretch min-[400px]:items-center min-[540px]:items-stretch justify-between gap-2.5 sm:gap-4 min-w-0 overflow-hidden">

@@ -1,3 +1,4 @@
+// [Tipe Data] Definisi bentuk data dwibahasa, proyek, poster, video, & riwayat
 export type Lang = 'id' | 'en';
 
 export interface BiText {
@@ -92,6 +93,7 @@ export interface CertificationItem {
   url: string;
 }
 
+// [Navigasi Utama] Daftar 6 bagian halaman untuk Header, Menu HP, & Scrollbar Vernier
 export const SECTIONS = [
   { id: 'top', num: '01', label: { id: 'BERANDA', en: 'INDEX' } },
   { id: 'works', num: '02', label: { id: 'KARYA', en: 'WORKS' } },
@@ -101,6 +103,7 @@ export const SECTIONS = [
   { id: 'contact', num: '06', label: { id: 'KONTAK', en: 'CONTACT' } }
 ] as const;
 
+// [Bagian 01: Hero & Identitas] Nama, foto profil, logo, email, link CV, & bio utama
 export const IDENTITY = {
   displayName: 'ATLANTIK',
   fullName: 'Lintas Atlantik Mannawang',
@@ -142,6 +145,7 @@ export const IDENTITY = {
   email: 'barlan12312@gmail.com'
 };
 
+// [Bagian 02: Karya Digital & Rekayasa] 4 proyek utama (Pusaka, Neraca Aljabar, EPUB-to-Video, Juara Kelas)
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'pusaka-kemenag',
@@ -364,6 +368,7 @@ export const PROJECTS: ProjectItem[] = [
   }
 ];
 
+// [Bagian 03: Series A] 5 panel poster panorama Lamborghini Huracan Super Trofeo EVO2
 export const LAMBO_PANORAMA: PosterPlate[] = [
   {
     id: 'lambo-1',
@@ -432,6 +437,7 @@ export const LAMBO_PANORAMA: PosterPlate[] = [
   }
 ];
 
+// [Bagian 03: Series B & C] Pasangan poster sampul depan & belakang (Porsche & BMW)
 export const DIPTYCH_POSTERS: Array<{
   id: string;
   title: string;
@@ -509,6 +515,7 @@ export const DIPTYCH_POSTERS: Array<{
   }
 ];
 
+// [Bagian 03: Series D] 4 poster edisi tunggal
 export const SINGLE_POSTERS: PosterPlate[] = [
   {
     id: 'porsche-gt3-rs',
@@ -564,6 +571,7 @@ export const SINGLE_POSTERS: PosterPlate[] = [
   }
 ];
 
+// [Bagian 03: Series E] Sampul E-Book Laporan KKN Arkanawasena 275 (Depan & Belakang)
 export const KKN_EBOOK_SPREAD = {
   id: 'kkn-ebook-cover',
   title: 'Sampul E-Book Laporan KKN Arkanawasena 275',
@@ -603,6 +611,7 @@ export const KKN_EBOOK_SPREAD = {
   } satisfies PosterPlate
 };
 
+// [Bagian 03: Lightbox] Gabungan seluruh 15 gambar poster untuk tampilan popup penuh
 export const ALL_LIGHTBOX_PLATES: PosterPlate[] = [
   ...LAMBO_PANORAMA,
   DIPTYCH_POSTERS[0].front,
@@ -614,6 +623,7 @@ export const ALL_LIGHTBOX_PLATES: PosterPlate[] = [
   KKN_EBOOK_SPREAD.back
 ];
 
+// [Bagian 04A: 4 Monitor Live Loop] ID 4 video yang tampil sejajar di kanan monitor utama
 export const LIVE_LOOP_STAGE_IDS = [
   'i-need-you',
   'kiss-the-ground',
@@ -621,6 +631,7 @@ export const LIVE_LOOP_STAGE_IDS = [
   'porsche-engineers'
 ] as const;
 
+// [Bagian 04A: 21 Video Otomotif] Daftar lengkap klip GTA 5 (FiveM) & Assetto Corsa
 export const CAR_VIDEO_REELS: CarVideoItem[] = [
   {
     id: '2025-after-movie',
@@ -897,6 +908,7 @@ export const CAR_VIDEO_REELS: CarVideoItem[] = [
   }
 ];
 
+// [Bagian 04B: Kanal Pribadi] Kartu YouTube @Atlantikmnwg & TikTok @azurogz
 export const MOTION_CHANNELS = [
   {
     platform: 'YouTube',
@@ -920,6 +932,7 @@ export const MOTION_CHANNELS = [
   }
 ];
 
+// [Bagian 04B: Video Pilihan] 2 kartu video unggulan di sebelah kanan kanal pribadi
 export const FEATURED_VIDEOS = [
   {
     code: 'REEL-01',
@@ -951,6 +964,7 @@ export const FEATURED_VIDEOS = [
   }
 ];
 
+// [Bagian 04C: KKN Arkanawasena 275] 2 film YouTube (Dokumenter & After Movie) + 3 kanal resmi KKN
 export const KKN_PDD_SHOWCASE = {
   badge: {
     id: 'KOOR PDD · KETUA DIVISI PUBLIKASI, DESAIN & DOKUMENTASI',
@@ -1021,6 +1035,7 @@ export const KKN_PDD_SHOWCASE = {
   ]
 };
 
+// [Bagian 04: Pita Film Berjalan] Teks kategori editing yang bergerak di pita film
 export const FILMSTRIP_ITEMS: BiText[] = [
   { id: 'AFTERMOVIE PRODUCTION', en: 'AFTERMOVIE PRODUCTION' },
   { id: 'SHORT-FORM RHYTHM CUTS', en: 'SHORT-FORM RHYTHM CUTS' },
@@ -1030,6 +1045,7 @@ export const FILMSTRIP_ITEMS: BiText[] = [
   { id: 'COLOR & SOUND SYNC', en: 'COLOR & SOUND SYNC' }
 ];
 
+// [Bagian 05: Pengalaman] Riwayat kerja & organisasi (Pusdatin, Juara Kelas, KKN, TPQ)
 export const EXPERIENCES: ExperienceItem[] = [
   {
     period: { id: 'Okt 2026 - Sekarang', en: 'Oct 2026 - Present' },
@@ -1085,6 +1101,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   }
 ];
 
+// [Bagian 05: Pendidikan] Riwayat kuliah di UIN Syarif Hidayatullah Jakarta
 export const EDUCATION = [
   {
     period: '2023 - 2027',
@@ -1109,6 +1126,7 @@ export const EDUCATION = [
   }
 ];
 
+// [Bagian 05: Matriks Keahlian] 4 kelompok skill & tools yang ditampilkan di kanan
 export const SKILL_GROUPS = [
   {
     title: { id: 'Desain UI/UX & Grafis', en: 'UI/UX & Graphic Craft' },
@@ -1170,6 +1188,7 @@ export const SKILL_GROUPS = [
   }
 ];
 
+// [Bagian 05: Sertifikasi Credly] 6 sertifikat resmi Cisco & Red Hat
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Red Hat System Administration II (RH134) Ver. 9.3',
@@ -1209,6 +1228,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   }
 ];
 
+// [Bagian 06: Kontak & Medsos] Daftar tautan kanal terverifikasi (LinkedIn, GitHub, Telegram, IG, YT, TikTok)
 export const SOCIAL_LINKS = [
   { name: 'Telegram', handle: '@Azurogz', url: 'https://t.me/Azurogz' },
   { name: 'LinkedIn', handle: 'in/lintasatlantikmannawang', url: 'https://www.linkedin.com/in/lintasatlantikmannawang/' },

@@ -1,3 +1,4 @@
+// [Bagian 01: Hero Tipografi Kinetik] Efek gerak huruf ATLANTIK (MAGNET, SHEAR, STAMP, RESET, JEDA)
 import { getActiveLang } from './i18n-theme';
 
 type KineticMode = 'magnet' | 'shear' | 'stamp';

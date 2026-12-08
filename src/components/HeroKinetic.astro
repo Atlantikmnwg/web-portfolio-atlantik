@@ -6,8 +6,10 @@ import BrandLogo from './BrandLogo.astro';
 const letters = IDENTITY.displayName.split('');
 ---
 
+<!-- [Bagian 01: Hero] Tampilan pembuka paling atas saat web selesai loading -->
 <section id="top" class="section-pad pt-5 sm:pt-8 lg:pt-12">
   <div class="container-editorial">
+    <!-- [Hero: Baris Atas] Label nomor [01], daftar keahlian, & status magang Pusdatin -->
     <div
       data-gsap-hero
       class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-[var(--border-hairline)] pb-3 sm:pb-4 font-mono-tech text-[11px] sm:text-xs"
@@ -27,6 +29,7 @@ const letters = IDENTITY.displayName.split('');
 
     <div class="mt-4 sm:mt-6 grid grid-cols-1 gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-10 items-start">
       <div class="lg:col-span-8 flex flex-col gap-4 sm:gap-6 min-w-0">
+        <!-- [Hero: Panggung Tipografi Kinetik] Tulisan besar ATLANTIK + tombol MAGNET/SHEAR/STAMP -->
         <div
           id="kinetic-stage"
           data-gsap-hero
@@ -109,6 +112,7 @@ const letters = IDENTITY.displayName.split('');
           </div>
         </div>
 
+        <!-- [Hero: Bio & Tombol Utama] Paragraf perkenalan, tombol Lihat Karya Pilihan, & Buka CV -->
         <div data-gsap-hero class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-end pt-1">
           <p
             class="md:col-span-8 m-0 text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--text-secondary)]"
@@ -139,7 +143,7 @@ const letters = IDENTITY.displayName.split('');
         </div>
       </div>
 
-      <!-- Compact horizontal magazine card on mobile/tablet (< 1024px), full vertical archival plate on desktop -->
+      <!-- [Hero: Kartu Profil Kanan] Foto potret & bio singkat (2 kolom di HP, vertikal di desktop) -->
       <aside
         data-gsap-hero
         data-hover-card

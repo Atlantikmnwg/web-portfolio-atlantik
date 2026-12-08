@@ -1,3 +1,4 @@
+// [Sistem Bahasa & Tema] Mengatur tombol ID/EN di header serta tema Gelap/Terang
 import type { Lang } from '../data/portfolio';
 
 const THEME_KEY = 'atlantik-theme';
@@ -8,6 +9,7 @@ export function getActiveLang(): Lang {
   return attr === 'en' ? 'en' : 'id';
 }
 
+// Menerapkan bahasa ID/EN ke seluruh teks halaman (data-i18n-id / data-i18n-en)
 export function applyLanguage(lang: Lang): void {
   window.dispatchEvent(new CustomEvent('atlantik:beforelangchange', { detail: { lang } }));
 
@@ -59,6 +61,7 @@ export function applyLanguage(lang: Lang): void {
   window.dispatchEvent(new CustomEvent('atlantik:langchange', { detail: { lang } }));
 }
 
+// Mengubah tema gelap/terang & memperbarui warna ikon tombol tema
 export function applyTheme(theme: 'dark' | 'light'): void {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem(THEME_KEY, theme);

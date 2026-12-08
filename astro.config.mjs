@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 const siteUrl =
   process.env.PUBLIC_SITE_URL ||
   process.env.CF_PAGES_URL ||
-  'https://atlantik.pages.dev';
+  'https://atlantikmnwg.pages.dev';
 
 export default defineConfig({
   site: siteUrl,

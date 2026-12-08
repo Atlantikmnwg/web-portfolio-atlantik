@@ -1,3 +1,4 @@
+// [Preloader Pembuka] Mengatur bar kalibrasi 000%-100% (2.5 detik) & tombol LEWATI/SKIP
 import gsap from 'gsap';
 import { setScrollLocked } from './smooth-scroll';
 

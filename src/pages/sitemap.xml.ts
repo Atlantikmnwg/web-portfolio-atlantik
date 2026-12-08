@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = site ?? new URL('https://atlantik.pages.dev');
+  const origin = site ?? new URL('https://atlantikmnwg.pages.dev');
   const homeUrl = new URL('/', origin).toString();
   const lastmod = new Date().toISOString().split('T')[0];
 

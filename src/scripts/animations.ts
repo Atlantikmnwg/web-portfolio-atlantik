@@ -1,3 +1,4 @@
+// [Animasi Halaman] Koreografi masuk Hero [01], animasi gulir judul/kartu, & efek hover
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -122,6 +123,7 @@ export function initAnimations(): void {
     splitEntries.length = 0;
   }
 
+  // Memecah judul bagian [02]-[06] per huruf/kata & memutar ulang animasi saat gulir
   function setupSplitHeadings(): void {
     teardownSplitHeadings();
     const splitHeadings = Array.from(document.querySelectorAll<HTMLElement>('[data-split-heading]'));

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* [Tema Gelap & Terang] Warna utama, permukaan, teks, garis, & aksen oranye-merah */
 :root,
 html[data-theme="dark"] {
   --bg-canvas: #0E0E0C;
@@ -272,6 +273,7 @@ button:disabled,
   }
 }
 
+/* [Komponen Dasar] Tombol utama (.btn-primary), tombol garis (.btn-outline), & kartu */
 @layer components {
   .surface-panel {
     background-color: var(--bg-surface);
@@ -347,6 +349,7 @@ button:disabled,
 }
 
 /* Registration crop marks motif for featured visual frames */
+/* [Bagian 01: Hero] Bingkai tanda potong (crop marks) untuk panggung tipografi & kartu foto */
 .crop-frame {
   position: relative;
   border: 1px solid var(--border-hairline);
@@ -380,6 +383,7 @@ button:disabled,
   container-type: inline-size;
 }
 
+/* [Bagian 01: Hero] Gaya huruf besar ATLANTIK & efek gerak kursor */
 .kinetic-word {
   display: flex;
   flex-wrap: nowrap;
@@ -408,7 +412,7 @@ button:disabled,
   text-shadow: 4px 4px 0 var(--border-interactive);
 }
 
-/* Mounted 5-panel Lambo panoramic strip with zero seam and no inner scroll capture */
+/* [Bagian 03: Poster Series A] Panorama 5 panel Lamborghini rapat tanpa jarak */
 .panoramic-track {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -434,7 +438,7 @@ button:disabled,
   height: auto;
 }
 
-/* Connected 2-panel front + back diptychs */
+/* [Bagian 03: Poster Series B & C] Pasangan 2 poster depan + belakang */
 .diptych-spread {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -461,7 +465,7 @@ button:disabled,
   object-fit: cover;
 }
 
-/* Right-to-left kinetic filmstrip marquee */
+/* [Bagian 04: Pita Film] Animasi teks berjalan kanan-ke-kiri */
 .filmstrip-viewport {
   position: relative;
   overflow: hidden;
@@ -501,7 +505,7 @@ button:disabled,
   }
 }
 
-/* Native <dialog> modal styling */
+/* [Popup Modal & Lightbox] Tampilan dialog Studi Kasus [02] & Lightbox Poster [03] */
 dialog.editorial-dialog {
   width: min(92vw, 980px);
   max-height: 90dvh;
@@ -518,7 +522,7 @@ dialog.editorial-dialog::backdrop {
   background-color: var(--scrim);
 }
 
-/* Vernier Scrollbar Rail (desktop >= 768px) & top strip (mobile < 768px) */
+/* [Scrollbar Vernier] Strip indeks 6 bagian di HP (< 768px) & rel vertikal di desktop */
 .vernier-rail {
   display: none;
 }
@@ -652,6 +656,7 @@ html[data-theme="light"] .theme-icon-dark {
   object-fit: cover;
 }
 
+/* [Bagian 04A: Kartu Video Otomotif] Tampilan thumbnail 21 klip & tutup otomatis di HP */
 .car-thumb-card {
   -webkit-appearance: none;
   appearance: none;
@@ -678,6 +683,7 @@ html[data-theme="light"] .theme-icon-dark {
   }
 }
 
+/* [Bagian 05: Tab Riwayat HP/Tablet] Sembunyikan tab yang tidak aktif di layar < 1024px */
 @media (max-width: 1023px) {
   #experience-ledger[data-ledger-active="history"] [data-ledger-pane="credentials"],
   #experience-ledger[data-ledger-active="credentials"] [data-ledger-pane="history"] {
@@ -878,6 +884,7 @@ html[data-theme="light"] .theme-icon-dark {
   opacity: 1;
 }
 
+/* [Aksesibilitas] Matikan animasi otomatis jika pengguna mengaktifkan Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

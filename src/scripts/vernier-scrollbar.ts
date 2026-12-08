@@ -1,3 +1,4 @@
+// [Scrollbar Vernier] Sinkronisasi rel penggaris kanan desktop & strip 6 bagian di HP saat gulir
 import { SECTIONS } from '../data/portfolio';
 import { getActiveLang } from './i18n-theme';
 import { getLenis, smoothScrollTo } from './smooth-scroll';

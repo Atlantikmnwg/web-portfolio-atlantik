@@ -14,8 +14,10 @@ const filterButtons = [
 ];
 ---
 
+<!-- [Bagian 02: Karya Digital & Rekayasa] Menampilkan 4 proyek utama (2 Studi Kasus + 2 Dossier Full-Stack) -->
 <section id="works" class="section-rule section-pad">
   <div class="container-editorial">
+    <!-- [Bagian 02: Judul Seksi] Header [02] KARYA DIGITAL & REKAYASA -->
     <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8 border-b border-[var(--border-hairline)]">
       <div class="lg:col-span-7">
         <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
@@ -35,6 +37,7 @@ const filterButtons = [
       </p>
     </div>
 
+    <!-- [Bagian 02: Filter & Pencarian] Tombol kategori (Semua/UIUX/Frontend/Fullstack/QA) & kotak cari -->
     <div class="mt-5 sm:mt-6 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
       <div
         class="flex flex-wrap items-center gap-1.5 sm:gap-2"
@@ -90,6 +93,7 @@ const filterButtons = [
       </div>
     </div>
 
+    <!-- [Bagian 02: Status Kosong] Muncul otomatis jika filter/pencarian tidak menemukan proyek -->
     <div
       id="work-empty-state"
       hidden
@@ -116,7 +120,7 @@ const filterButtons = [
       </button>
     </div>
 
-    <!-- Tier 1: Flagship Case Studies (Swipeable horizontal deck on <768px, vertical broadsheets on md+) -->
+    <!-- [Bagian 02: Proyek Unggulan (Flagship)] Pusaka Kemenag & Neraca Aljabar (kartu besar) -->
     <p class="mt-5 mb-1.5 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING UNTUK MELIHAT STUDI KASUS (2)" data-i18n-en="SWIPE SIDEWAYS FOR CASE STUDIES (2)">
       GESER KE SAMPING UNTUK MELIHAT STUDI KASUS (2)
     </p>
@@ -220,7 +224,7 @@ const filterButtons = [
       })}
     </div>
 
-    <!-- Tier 2: Full-Stack Engineering Dossiers (Swipeable deck on <768px, 2-col grid on md+) -->
+    <!-- [Bagian 02: Dossier Full-Stack] EPUB-to-Video & Toko Juara Kelas (2 kolom di desktop) -->
     <p class="mt-5 mb-1.5 font-mono-tech text-[10px] text-[var(--text-muted)] md:hidden" data-i18n-id="GESER KE SAMPING UNTUK DOSSIER FULL-STACK (2)" data-i18n-en="SWIPE SIDEWAYS FOR FULL-STACK DOSSIERS (2)">
       GESER KE SAMPING UNTUK DOSSIER FULL-STACK (2)
     </p>
@@ -386,6 +390,7 @@ const filterButtons = [
     </div>
   </div>
 
+  <!-- [Bagian 02: Modal Studi Kasus] Popup detail saat tombol "Baca Catatan Kasus" atau gambar diklik -->
   {flagships.map((proj) => (
     <dialog
       id={`case-dialog-${proj.id}`}

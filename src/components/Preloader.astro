@@ -8,6 +8,7 @@ const calTicks = Array.from({ length: 21 }, (_, i) => ({
 }));
 ---
 
+<!-- [Preloader] Layar pembuka kalibrasi Vernier 000%-100% sebelum masuk ke Hero [01] -->
 <div
   id="site-preloader"
   class="site-preloader"
@@ -17,6 +18,7 @@ const calTicks = Array.from({ length: 21 }, (_, i) => ({
   data-aria-id="Memuat portofolio Lintas Atlantik Mannawang"
   data-aria-en="Loading Lintas Atlantik Mannawang portfolio"
 >
+  <!-- [Preloader: Tombol Lewati] Tombol LEWATI/SKIP di pojok kanan atas -->
   <button
     type="button"
     id="preloader-skip"
@@ -33,6 +35,7 @@ const calTicks = Array.from({ length: 21 }, (_, i) => ({
       <span class="text-[var(--text-muted)]">JKT · UTC+7</span>
     </div>
 
+    <!-- [Preloader: Identitas] Logo Lan & nama Lintas Atlantik Mannawang di tengah kartu -->
     <div class="flex flex-col items-center text-center gap-3 py-2">
       <BrandLogo size="lg" />
       <div class="space-y-1">
@@ -45,6 +48,7 @@ const calTicks = Array.from({ length: 21 }, (_, i) => ({
       </div>
     </div>
 
+    <!-- [Preloader: Bar Ukur] 21 garis ukur Vernier & persentase 000%-100% -->
     <div class="space-y-2.5">
       <div class="relative h-5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" id="preloader-bar" aria-hidden="true">
         <div

@@ -1,3 +1,4 @@
+// [Kontrol Interaksi Web] Mengatur seluruh tombol, filter, modal, video, & menu halaman
 import gsap from 'gsap';
 import type { CarVideoItem, PosterPlate } from '../data/portfolio';
 import { getActiveLang } from './i18n-theme';
@@ -6,7 +7,7 @@ import { setScrollLocked, smoothScrollTo } from './smooth-scroll';
 export function initInteractions(): void {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // 1. Mobile navigation drawer (Brutalist slide + staggered editorial fade & breakpoint morph)
+  // 1. [Header Seluler] Laci menu geser-dan-fade saat tombol MENU diklik di HP/tablet
   const menuTrigger = document.getElementById('mobile-menu-trigger') as HTMLButtonElement | null;
   const menuSheet = document.getElementById('mobile-nav-sheet');
   const menuBackdrop = document.getElementById('mobile-nav-backdrop');
@@ -234,7 +235,7 @@ export function initInteractions(): void {
     }
   });
 
-  // 2. Works filter & search with empty state
+  // 2. [Bagian 02: Karya Digital] Filter kategori proyek & kotak pencarian teknologi
   const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-work-filter]'));
   const searchInput = document.getElementById('work-search') as HTMLInputElement | null;
   const countEl = document.getElementById('work-count');
@@ -285,7 +286,7 @@ export function initInteractions(): void {
     searchInput?.focus();
   });
 
-  // 3. Case Notes dialogs
+  // 3. [Bagian 02: Karya Digital] Popup Catatan Kasus (Pusaka Kemenag & Neraca Aljabar)
   let lastDialogTrigger: HTMLElement | null = null;
 
   document.querySelectorAll<HTMLButtonElement>('[data-open-case]').forEach((btn) => {
@@ -314,7 +315,7 @@ export function initInteractions(): void {
     });
   });
 
-  // 4. Poster exhibition lightbox (15 plates)
+  // 4. [Bagian 03: Poster & Edit Foto] Lightbox popup gambar penuh (15 plate + Prev/Next)
   const lightbox = document.getElementById('poster-lightbox') as HTMLDialogElement | null;
   const platesScript = document.getElementById('poster-plates-data');
   const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
@@ -396,7 +397,7 @@ export function initInteractions(): void {
     }
   });
 
-  // 5. Motion filmstrip pause/play control (R-39)
+  // 5. [Bagian 04: Pita Film] Tombol JEDA REEL untuk menghentikan/menjalankan pita teks
   const filmstripViewport = document.getElementById('filmstrip-viewport');
   const filmstripBtn = document.getElementById('filmstrip-pause-btn') as HTMLButtonElement | null;
   const filmstripLabel = filmstripBtn?.querySelector<HTMLElement>('[data-filmstrip-btn-label]');
@@ -423,7 +424,7 @@ export function initInteractions(): void {
   window.addEventListener('atlantik:langchange', syncFilmstrip);
   syncFilmstrip();
 
-  // 6. Local Automotive Video Cinema Stage (21 clips, viewport autoplay muted + controls)
+  // 6. [Bagian 04A: Ruang Putar Otomotif] Kontrol 21 video, 4 live loop, & filter game
   const carStage = document.getElementById('car-reel-stage');
   const carDataEl = document.getElementById('car-videos-data');
   const mainVideo = document.getElementById('car-reel-main-video') as HTMLVideoElement | null;
@@ -625,7 +626,7 @@ export function initInteractions(): void {
     syncCarControls();
   }
 
-  // 7. KKN Arkanawasena 275 YouTube Muted Autoplay Embeds + Pause/Reload Control
+  // 7. [Bagian 04C: KKN Arkanawasena 275] Embed 2 film YouTube muted-autoplay + tombol stop/putar
   const kknShowcase = document.getElementById('kkn-pdd-showcase');
   const ytIframes = Array.from(document.querySelectorAll<HTMLIFrameElement>('iframe[data-yt-embed-id]'));
   const ytToggleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-yt-toggle]'));
@@ -713,7 +714,7 @@ export function initInteractions(): void {
     });
   });
 
-  // 8. Copy email with live status feedback
+  // 8. [Bagian 06: Kontak] Tombol salin email + pesan status tersalin
   const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
   const copyStatus = document.getElementById('copy-email-status');
   let copyTimer: number | null = null;
@@ -763,7 +764,7 @@ export function initInteractions(): void {
     }
   });
 
-  // 8b. Experience Ledger mobile/tablet 2-tab switcher (< 1024px)
+  // 8b. [Bagian 05: Riwayat HP/Tablet] Pengalih 2 tab (Pengalaman vs Keahlian & Sertifikasi)
   const ledgerEl = document.getElementById('experience-ledger');
   const ledgerTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ledger-tab]'));
   ledgerTabs.forEach((tab) => {
@@ -779,7 +780,7 @@ export function initInteractions(): void {
     });
   });
 
-  // 9. Back to top
+  // 9. [Footer Bawah] Tombol KEMBALI KE ATAS [01]
   const topBtn = document.getElementById('back-to-top-btn');
   topBtn?.addEventListener('click', () => {
     smoothScrollTo(0, { immediate: prefersReduced.matches, duration: 0.9 });

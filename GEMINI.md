@@ -1,10 +1,11 @@
 # GEMINI.md - Web Portfolio Atlantik (Project Memory)
 
-Checkpoint terakhir: **6 Desember 2026** (Conversation ID: `f74f06c7-40d0-445f-acfe-23c95d68609e`).
+Checkpoint terakhir: **6 Desember 2026** (Conversation ID: `6ec73ce3-fec8-4003-91e2-925dfcdb8fd8`).
 
 ## Ringkasan Proyek
 - Nama proyek: **Web Portfolio Atlantik** (`Lintas Atlantik Mannawang`)
 - Lokasi proyek: `/Users/atlantik/Documents/PROJECTs with AGY/web-portfolio-atlantik`
+- Repositori & Hosting: Live di `https://atlantikmnwg.pages.dev/` (**Cloudflare Pages** gratis, terhubung ke GitHub `https://github.com/Atlantikmnwg/web-portfolio-atlantik`; pembaruan selanjutnya cukup `git add . && git commit -m "..." && git push` untuk auto-deploy).
 - Identitas & Logo: Logo kaligrafi pribadi **`Lan`** dua tema (transparan WebP `lan-dark.webp` & `lan-light.webp` + `favicon-dark.png` / `favicon-light.png` dari folder `Logo Lan Portfolio`), tampilan nama besar `ATLANTIK` di Hero, jam lokal Jakarta (`WIB`) real-time, dwibahasa **ID / EN**.
 - Arah visual: **Refined Brutalist + Kinetic Poster Editorial** (dial `ENERGY 3 / RHYTHM 3 / MOTION 3`), default tema Gelap (*Deep Charcoal* `#0E0E0C`) dengan toggle tema Terang (*Warm Archival Paper* `#F3EFE6`) dan aksen *Motorsport Vermilion* (`#FF5A26` / `#B82E00`).
 - Stack: **Astro 5**, **TypeScript**, **Tailwind CSS v4** (`@tailwindcss/vite`), **Lenis** smooth scroll (`lerp: 0.085` tersinkron pada `gsap.ticker`), **GSAP + ScrollTrigger + SplitText**, **Motion (`motion`)** untuk animasi masuk & spring hover kartu, **`@lucide/astro`** (ikon fungsional shadcn zero-JS), dan font self-hosted via `@fontsource`.
@@ -53,5 +54,5 @@ Checkpoint terakhir: **6 Desember 2026** (Conversation ID: `f74f06c7-40d0-445f-a
 - Hindari karakter em dash, emoji dekoratif, angka/testimoni fiktif, dan jangan tampilkan nomor telepon pribadi di web publik.
 
 ## Cara Melanjutkan di Kemudian Hari
-- **Opsi 1:** Lanjutkan langsung di percakapan ini (`f74f06c7-40d0-445f-acfe-23c95d68609e`).
+- **Opsi 1:** Lanjutkan langsung di percakapan ini (`6ec73ce3-fec8-4003-91e2-925dfcdb8fd8`).
 - **Opsi 2:** Jika membuka chat baru, cukup ketik: *"Baca GEMINI.md dan DESIGN.md di web-portfolio-atlantik lalu lanjutkan pengembangan."*

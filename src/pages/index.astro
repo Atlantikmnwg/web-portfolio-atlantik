@@ -25,7 +25,7 @@ import ExperienceSection from '../components/ExperienceSection.astro';
 import ContactFooter from '../components/ContactFooter.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const siteOrigin = Astro.site ?? new URL('https://atlantik.pages.dev');
+const siteOrigin = Astro.site ?? new URL('https://atlantikmnwg.pages.dev');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImageUrl = new URL('/og-image.png', siteOrigin).toString();
 const pageTitle = 'Atlantik | UI/UX Designer, Desainer Poster & Engineer Multidisiplin';
@@ -63,6 +63,7 @@ const jsonLd = {
 };
 ---
 
+<!-- [Struktur Utama Halaman] Kerangka HTML, SEO, font, dan urutan bagian web -->
 <!doctype html>
 <html lang="id" data-theme="dark" data-lang="id">
   <head>
@@ -118,21 +119,33 @@ const jsonLd = {
     </script>
   </head>
   <body>
+    <!-- [Preloader] Layar loading kalibrasi Vernier 2.5 detik di awal buka web -->
     <Preloader />
+    <!-- [Header] Bilah navigasi atas sticky (logo Lan, jam WIB, menu 01-06, ID/EN, tema) -->
     <Header />
+    <!-- [Scrollbar Kustom] Rel koordinat Vernier kanan desktop & strip 6 bagian di HP -->
     <VernierScrollbar />
 
+    <!-- [Konten Utama] Urutan 6 bagian halaman dari atas ke bawah -->
     <main id="main-content" tabindex="-1" class="page-shell">
+      <!-- [Bagian 01: Hero] Tipografi kinetik ATLANTIK, ringkasan peran, dan kartu foto profil -->
       <HeroKinetic />
+      <!-- [Bagian 02: Karya Digital] Daftar proyek UI/UX, Web, QA, filter kategori, & dialog studi kasus -->
       <WorksSection />
+      <!-- [Bagian 03: Poster & Cetak] Panorama 5 panel Lamborghini, seri poster otomotif, cover KKN, & Lightbox -->
       <PostersSection />
+      <!-- [Bagian 04: Video & KKN] Pemutar 21 video otomotif pilihan & 2 video YouTube KKN Arkanawasena 275 -->
       <MotionSection />
+      <!-- [Bagian 05: Pengalaman] Linimasa karier, pendidikan UIN Jakarta, keahlian, & sertifikasi Credly -->
       <ExperienceSection />
+      <!-- [Bagian 06: Kontak] Kartu ajakan kolaborasi, tombol salin email, & tautan media sosial -->
       <ContactFooter />
     </main>
 
+    <!-- [Footer Bawah] Identitas ringkas & tombol Kembali ke Atas [01] di kanan bawah -->
     <SiteFooter />
 
+    <!-- [Inisialisasi Skrip] Menghidupkan tema/bahasa, smooth scroll, animasi GSAP, & interaksi -->
     <script>
       import { initThemeAndLang } from '../scripts/i18n-theme';
       import { initSmoothScroll } from '../scripts/smooth-scroll';

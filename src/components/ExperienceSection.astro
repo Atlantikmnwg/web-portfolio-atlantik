@@ -2,8 +2,10 @@
 import { CERTIFICATIONS, EDUCATION, EXPERIENCES, SKILL_GROUPS } from '../data/portfolio';
 ---
 
+<!-- [Bagian 05: Pengalaman, Pendidikan & Sertifikasi] Menampilkan riwayat kerja, kuliah, keahlian, & 6 lencana Credly -->
 <section id="experience" class="section-rule section-pad">
   <div class="container-editorial">
+    <!-- [Bagian 05: Judul Seksi] Header [05] CATATAN Riwayat -->
     <div data-gsap-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end pb-5 sm:pb-8 border-b border-[var(--border-hairline)]">
       <div class="lg:col-span-7">
         <p class="m-0 font-mono-tech text-xs font-semibold text-[var(--accent)] mb-2">
@@ -23,7 +25,7 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCES, SKILL_GROUPS } from '../data/po
       </p>
     </div>
 
-    <!-- Mobile/Tablet (< 1024px) 2-Tab Ledger Switcher (both columns show simultaneously on lg+) -->
+    <!-- [Bagian 05: Tab HP/Tablet (< 1024px)] Pengalih tampilan Pengalaman vs Keahlian & Sertifikasi -->
     <div
       class="mt-5 grid grid-cols-2 gap-2 lg:hidden"
       role="tablist"
@@ -54,6 +56,7 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCES, SKILL_GROUPS } from '../data/po
     </div>
 
     <div class="mt-5 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10" id="experience-ledger" data-ledger-active="history">
+      <!-- [Bagian 05 Kiri: Pengalaman & Pendidikan] Linimasa Pusdatin, Juara Kelas, KKN, TPQ, & UIN Jakarta -->
       <div class="lg:col-span-6 space-y-6 sm:space-y-8 ledger-pane" data-ledger-pane="history">
         <div>
           <h3
@@ -158,6 +161,7 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCES, SKILL_GROUPS } from '../data/po
         </div>
       </div>
 
+      <!-- [Bagian 05 Kanan: Keahlian & 6 Sertifikasi] Matriks skill & daftar sertifikasi resmi Credly -->
       <div class="lg:col-span-6 space-y-6 sm:space-y-8 ledger-pane" data-ledger-pane="credentials">
         <div>
           <h3
