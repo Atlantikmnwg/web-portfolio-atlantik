@@ -19,3 +19,12 @@ Thumbs.db
 Logo Lan Portfolio/
 Cover E-Book KKN/
 Car Video Edited Portfolio/
+
+# Local AI memory & internal docs (kept locally, excluded from GitHub)
+GEMINI.md
+DESIGN.md
+CODE_MAP.md
+PROJECT_MEMORY.md
+DESIGN_SYSTEM.md
+.agents/
+graphify-out/
